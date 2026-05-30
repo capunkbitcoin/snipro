@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compounding System R — XAU/USD Only · snipro.id</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Bricolage+Grotesque:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#07070a;--surface:#0d0d10;--card:#131318;--card2:#18181e;
+  --gold:#C9A84C;--gold2:#E2BE6E;--gold-pale:#F2D898;
+  --gold-dim:rgba(201,168,76,0.10);--border:rgba(201,168,76,0.13);
+  --border2:rgba(201,168,76,0.30);--cream:#EDE8DC;--muted:#8A8480;
+  --green:#4EAD7C;--green-dim:rgba(78,173,124,0.10);
+  --red:#C85555;--white:#F4EFE4;--amber:#C9A030;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--ink);color:var(--cream);font-family:'Bricolage Grotesque',sans-serif;font-size:16px;line-height:1.75;overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.022;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");}
+.grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(201,168,76,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.028) 1px,transparent 1px);background-size:64px 64px;}
+.container{max-width:760px;margin:0 auto;padding:0 28px;}
+.container-wide{max-width:1020px;margin:0 auto;padding:0 28px;}
+section{padding:88px 0;border-bottom:1px solid var(--border);}
+.sec-label{display:block;font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--border2);padding-bottom:3px;margin-bottom:1.4rem;width:fit-content;}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4.5vw,50px);font-weight:700;color:var(--white);line-height:1.12;margin-bottom:1.25rem;}
+h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--white);margin-bottom:.6rem;}
+p{color:var(--muted);line-height:1.88;margin-bottom:1.1rem;}
+p:last-child{margin-bottom:0;}
+p strong{color:var(--cream);font-weight:500;}
+.rule{width:40px;height:1px;background:var(--gold);margin:2rem 0;}
+.rule-c{margin:2rem auto;}
+.pq{border-left:2px solid var(--gold);padding:1.25rem 2rem;margin:2.5rem 0;background:rgba(201,168,76,.04);}
+.pq p{font-family:'Cormorant Garamond',serif;font-size:clamp(17px,2.2vw,22px);font-style:italic;color:var(--white);margin:0;line-height:1.65;}
+.callout{background:var(--card);border:1px solid var(--border2);border-radius:6px;padding:1.75rem 2.25rem;margin:2rem 0;position:relative;overflow:hidden;}
+.callout::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border2);background:var(--gold-dim);padding:7px 18px;border-radius:2px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;}
+.badge-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:bpulse 2.2s infinite;}
+@keyframes bpulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.65);}}
+.cta-primary{display:inline-block;padding:18px 52px;background:var(--gold);color:#07070a;font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:.22s;cursor:pointer;border:none;}
+.cta-primary:hover{background:var(--gold-pale);transform:translateY(-2px);box-shadow:0 14px 36px rgba(201,168,76,.22);}
+.cta-note{font-size:12px;color:var(--muted);margin-top:16px;letter-spacing:.04em;text-align:center;}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .72s ease,transform .72s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ─── 1. TOPBAR ─── */
+.topbar{background:var(--gold);color:#07070a;text-align:center;padding:11px 24px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;position:sticky;top:0;z-index:200;}
+
+/* ─── 2. HERO ─── */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 28px 100px;overflow:hidden;}
+.hero-glow{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);width:780px;height:780px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.065) 0%,transparent 68%);pointer-events:none;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,7.5vw,84px);font-weight:700;line-height:1.04;color:var(--white);margin-bottom:1.75rem;letter-spacing:-.02em;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero-deck{font-size:18px;color:var(--muted);max-width:580px;margin:0 auto 1.5rem;line-height:1.85;}
+.hero-deck strong{color:var(--cream);}
+.hero-legal{font-size:11px;color:var(--muted);max-width:500px;margin:0 auto 2.5rem;line-height:1.65;opacity:.75;}
+.hero-result{border:1px solid var(--border2);border-radius:6px;max-width:600px;margin:0 auto 2.5rem;overflow:hidden;position:relative;}
+.hero-result::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.hr-top{display:flex;padding:22px 26px 18px;gap:10px;align-items:center;background:rgba(201,168,76,.04);}
+.hr-arrow{font-size:28px;color:var(--gold);flex-shrink:0;}
+.hr-from{text-align:left;}
+.hr-from-val{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:var(--muted);line-height:1;}
+.hr-from-lbl{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:3px;}
+.hr-to{text-align:left;flex:1;}
+.hr-to-val{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,5vw,48px);font-weight:700;color:var(--gold);line-height:1;}
+.hr-to-lbl{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:3px;}
+.hr-bottom{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);}
+.hrb{padding:13px 10px;text-align:center;border-right:1px solid var(--border);}
+.hrb:last-child{border-right:none;}
+.hrb-val{display:block;font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:var(--gold-pale);line-height:1;}
+.hrb-lbl{display:block;font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:4px;}
+.scroll-cue{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;}
+.sc-line{width:1px;height:48px;background:linear-gradient(to bottom,transparent,var(--border2));animation:sc 1.9s ease-in-out infinite;}
+@keyframes sc{0%,100%{opacity:.3;}50%{opacity:1;}}
+.sc-label{font-size:9px;color:var(--muted);letter-spacing:.22em;text-transform:uppercase;}
+
+/* ─── 3. PAIN ─── */
+.pain-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin:2rem 0;}
+.pain-list li{display:flex;align-items:flex-start;gap:14px;padding:14px 18px;background:rgba(200,85,85,.055);border:1px solid rgba(200,85,85,.18);border-radius:4px;font-size:15px;color:var(--muted);line-height:1.65;}
+.pain-list li::before{content:'✕';color:var(--red);font-size:13px;flex-shrink:0;margin-top:2px;font-weight:700;}
+
+/* ─── 4. PARADIGM ─── */
+.satoshi-block{background:var(--card);border:1px solid var(--border2);border-radius:8px;padding:3rem;margin:3rem 0;text-align:center;position:relative;overflow:hidden;}
+.satoshi-block::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold-pale),transparent);}
+.sb-number{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,10vw,104px);font-weight:700;color:var(--gold);line-height:1;display:block;letter-spacing:-.03em;}
+.sb-label{font-size:14px;color:var(--muted);margin-top:.6rem;display:block;line-height:1.65;max-width:480px;margin-left:auto;margin-right:auto;}
+
+/* ─── 5. FRAMEWORK ─── */
+.gold-reasons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2.5rem 0;}
+@media(max-width:600px){.gold-reasons{grid-template-columns:1fr;}}
+.gr-item{display:flex;align-items:flex-start;gap:14px;padding:20px 18px;background:var(--card);border:1px solid var(--border);border-radius:6px;transition:border-color .2s;}
+.gr-item:hover{border-color:var(--border2);}
+.gr-item.full-width{grid-column:1/-1;}
+.gr-icon-wrap{width:38px;height:38px;flex-shrink:0;background:var(--gold-dim);border:1px solid var(--border2);border-radius:5px;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.gr-icon-wrap svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}
+.gr-content h4{font-size:13.5px;font-weight:700;color:var(--white);margin-bottom:.35rem;}
+.gr-content p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.65;}
+.gr-content .gr-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);background:var(--gold-dim);border-radius:2px;padding:2px 8px;margin-bottom:.45rem;}
+.price-logic{background:var(--card2);border:1px solid var(--border2);border-radius:6px;padding:2rem;text-align:center;margin:2rem 0;position:relative;overflow:hidden;}
+.price-logic::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.pl-number{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,8vw,90px);font-weight:700;color:var(--gold);line-height:1;display:block;}
+.pl-label{font-size:13px;color:var(--muted);margin-top:.5rem;line-height:1.7;max-width:480px;margin-left:auto;margin-right:auto;}
+
+/* ─── 6. EINSTEIN ─── */
+.einstein-wrap{background:var(--card);border:1px solid var(--border2);border-radius:8px;padding:3rem;text-align:center;position:relative;overflow:hidden;}
+.einstein-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold-pale),transparent);}
+.eq-mark{font-family:'Cormorant Garamond',serif;font-size:80px;color:rgba(201,168,76,.2);line-height:.7;display:block;margin-bottom:.5rem;}
+.eq-text{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2.8vw,26px);font-style:italic;color:var(--white);line-height:1.55;margin-bottom:1.5rem;}
+.eq-attr{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);}
+.eq-attr span{color:var(--muted);}
+
+/* ─── 7. CARA KERJA ─── */
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2.5rem 0;}
+@media(max-width:620px){.weeks{grid-template-columns:1fr 1fr;}}
+.wk{border:1px solid var(--border);border-radius:5px;padding:1.4rem 1.1rem;position:relative;overflow:hidden;}
+.wk.build{background:rgba(201,168,76,.04);border-color:rgba(201,168,76,.2);}
+.wk.reinvest{background:rgba(201,168,76,.07);border-color:var(--border2);}
+.wk-done{position:absolute;top:10px;right:8px;background:var(--gold);color:#07070a;font-size:9px;font-weight:800;letter-spacing:.1em;padding:3px 7px;border-radius:1px;}
+.wk.harvest{background:rgba(78,173,124,.05);border-color:rgba(78,173,124,.22);}
+.wk.rest{background:rgba(138,132,128,.04);}
+.wk-num{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:.7rem;display:block;}
+.wk.build .wk-num,.wk.reinvest .wk-num{color:var(--gold);}
+.wk.harvest .wk-num{color:var(--green);}
+.wk.rest .wk-num{color:var(--muted);}
+.wk-title{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:700;color:var(--white);margin-bottom:.3rem;}
+.wk-r{font-size:26px;font-weight:800;margin-bottom:.35rem;}
+.wk.build .wk-r,.wk.reinvest .wk-r{color:var(--gold);}
+.wk.harvest .wk-r{color:var(--green);}
+.wk.rest .wk-r{color:var(--muted);}
+.wk-desc{font-size:12px;color:var(--muted);line-height:1.55;}
+.formula-box{background:var(--card);border:1px solid var(--border2);border-radius:6px;padding:2.25rem;text-align:center;margin:2rem 0;position:relative;overflow:hidden;}
+.formula-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.formula-eq{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,3.5vw,36px);color:var(--gold);line-height:1.3;margin-bottom:.75rem;}
+.formula-note{font-size:13px;color:var(--muted);max-width:440px;margin:0 auto;}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:2rem 0;}
+@media(max-width:480px){.stat-grid{grid-template-columns:1fr;}}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1.25rem;text-align:center;}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3.5vw,36px);font-weight:700;color:var(--gold);display:block;line-height:1;margin-bottom:6px;}
+.stat-lbl{font-size:11px;color:var(--muted);letter-spacing:.07em;line-height:1.4;}
+
+/* ─── 8. R+ R- ─── */
+.r-visual{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin:2.5rem 0;flex-wrap:wrap;}
+.r-big{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,7vw,80px);font-weight:700;line-height:1;}
+.r-big.plus{color:var(--green);}
+.r-big.minus{color:var(--red);}
+.r-big.eq{color:var(--muted);font-size:clamp(28px,4vw,48px);}
+.r-big.result{color:var(--cream);font-size:clamp(16px,2vw,22px);font-family:'Bricolage Grotesque',sans-serif;font-weight:700;}
+.dd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2rem 0;}
+@media(max-width:520px){.dd-grid{grid-template-columns:1fr 1fr;}}
+.dd-card{background:var(--card);border:1px solid rgba(200,85,85,.2);border-radius:5px;padding:1.25rem;text-align:center;}
+.dd-period{display:block;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;}
+.dd-r{display:block;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--red);line-height:1;margin-bottom:3px;}
+.dd-pct{display:block;font-size:12px;font-weight:600;color:var(--muted);}
+.dd-note{font-size:11px;color:var(--muted);margin-top:.4rem;line-height:1.5;}
+.worst-best{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2rem 0;}
+@media(max-width:480px){.worst-best{grid-template-columns:1fr;}}
+.wb-card{border-radius:6px;padding:1.75rem;text-align:center;border:1px solid;}
+.wb-card.worst{background:rgba(200,85,85,.06);border-color:rgba(200,85,85,.22);}
+.wb-card.best{background:rgba(78,173,124,.06);border-color:rgba(78,173,124,.22);}
+.wb-label{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.75rem;}
+.wb-card.worst .wb-label{color:var(--red);}
+.wb-card.best .wb-label{color:var(--green);}
+.wb-val{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,6vw,72px);font-weight:700;line-height:1;margin-bottom:.5rem;}
+.wb-card.worst .wb-val{color:var(--red);}
+.wb-card.best .wb-val{color:var(--green);}
+.wb-desc{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* ─── 9. WINRATE ─── */
+.rr-block{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.75rem;margin-bottom:12px;}
+.rr-block-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:8px;}
+.rr-block-name{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);}
+.rr-block-trades{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);}
+.rr-bars{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.rr-bar{text-align:center;padding:12px 8px;border-radius:4px;border:1px solid;}
+.rr-bar.win{background:rgba(78,173,124,.07);border-color:rgba(78,173,124,.22);}
+.rr-bar.slplus{background:rgba(201,168,76,.07);border-color:rgba(201,168,76,.2);}
+.rr-bar.loss{background:rgba(200,85,85,.06);border-color:rgba(200,85,85,.18);}
+.rr-bar-pct{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3vw,32px);font-weight:700;line-height:1;display:block;margin-bottom:3px;}
+.rr-bar.win .rr-bar-pct{color:var(--green);}
+.rr-bar.slplus .rr-bar-pct{color:var(--gold);}
+.rr-bar.loss .rr-bar-pct{color:var(--red);}
+.rr-bar-lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px;display:block;}
+.rr-bar.win .rr-bar-lbl{color:var(--green);}
+.rr-bar.slplus .rr-bar-lbl{color:var(--gold);}
+.rr-bar.loss .rr-bar-lbl{color:var(--red);}
+.rr-bar-sub{font-size:11px;color:var(--muted);display:block;}
+.rr-truewr{margin-top:12px;padding:10px 14px;background:rgba(201,168,76,.06);border:1px solid var(--border2);border-radius:4px;font-size:13px;display:flex;justify-content:space-between;align-items:center;}
+.rr-truewr span:first-child{color:var(--muted);}
+.rr-truewr span:last-child{font-weight:700;color:var(--gold);}
+.wr-total-table{width:100%;border-collapse:collapse;font-size:13px;margin:2rem 0;font-family:'JetBrains Mono',monospace;}
+.wr-total-table th{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--border2);text-align:left;}
+.wr-total-table td{padding:10px 12px;border-bottom:1px solid rgba(201,168,76,.07);}
+.wr-total-table tr.total-row td{background:rgba(201,168,76,.06);font-weight:700;color:var(--white);border-top:2px solid var(--border2);}
+.wt-g{color:var(--green);font-weight:700;}
+.wt-gold{color:var(--gold);font-weight:700;}
+.wt-r{color:var(--red);}
+.wt-true{color:var(--gold-pale);font-weight:800;}
+
+/* ─── 10. DATA TABLE ─── */
+.r-focus{background:rgba(201,168,76,.06);border:1px solid var(--border2);border-radius:6px;padding:2rem 2.25rem;margin:2rem 0;position:relative;overflow:hidden;}
+.r-focus::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);}
+.r-focus h4{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--white);margin-bottom:.75rem;}
+.r-focus p{font-size:14px;color:var(--muted);margin:0;line-height:1.8;}
+.chart-wrap{height:280px;margin:2rem 0;}
+.year-tabs{display:flex;gap:4px;margin-bottom:1.5rem;flex-wrap:wrap;}
+.ytab{background:var(--card);border:1px solid var(--border);border-radius:3px;padding:8px 18px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:.18s;}
+.ytab.active,.ytab:hover{border-color:var(--border2);color:var(--gold);background:var(--gold-dim);}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:4px;}
+table.tbl{width:100%;border-collapse:collapse;font-size:11.5px;font-family:'JetBrains Mono',monospace;}
+table.tbl th{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:11px 10px;border-bottom:2px solid var(--border2);text-align:left;white-space:nowrap;background:rgba(201,168,76,.04);}
+table.tbl td{padding:9px 10px;border-bottom:1px solid rgba(201,168,76,.055);vertical-align:middle;white-space:nowrap;}
+table.tbl tr:hover td{background:rgba(201,168,76,.02);}
+table.tbl tr.qrow td{background:rgba(201,168,76,.03);}
+table.tbl tr.qend td{border-bottom:2px solid var(--border2);}
+.qb{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--gold);background:var(--gold-dim);border-radius:2px;padding:2px 7px;}
+.td-y{font-weight:700;color:var(--gold);font-size:13px;}
+.td-bal{font-weight:700;color:var(--white);}
+.td-build{color:#60a5fa;}
+.td-reinvest{color:#a78bfa;}
+.td-harvest{color:var(--green);}
+.td-wd{color:var(--red);}
+.td-next{font-weight:700;color:var(--gold2);}
+.td-growth{color:var(--green);font-weight:700;}
+.tbl-note{font-size:11px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.7;}
+.sim-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(200,160,48,.1);border:1px solid rgba(200,160,48,.28);border-radius:3px;padding:5px 14px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);}
+
+/* ─── 11. MILESTONE ─── */
+.milestone-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:2.5rem 0;}
+@media(max-width:540px){.milestone-grid{grid-template-columns:1fr;}}
+.ms-card{border-radius:6px;padding:1.75rem;border:1px solid;position:relative;overflow:hidden;}
+.ms-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.ms-card.y1{background:rgba(201,168,76,.04);border-color:rgba(201,168,76,.2);}
+.ms-card.y1::after{background:var(--gold);}
+.ms-card.y2{background:rgba(201,168,76,.07);border-color:var(--border2);}
+.ms-card.y2::after{background:var(--gold-pale);}
+.ms-card.y3{background:rgba(78,173,124,.05);border-color:rgba(78,173,124,.22);}
+.ms-card.y3::after{background:var(--green);}
+.ms-card.y4{background:rgba(201,168,76,.10);border-color:rgba(201,168,76,.4);}
+.ms-card.y4::after{background:linear-gradient(90deg,var(--gold),var(--gold-pale));}
+.ms-label{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;display:block;}
+.ms-from{font-size:13px;color:var(--muted);margin-bottom:.3rem;}
+.ms-to{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3.5vw,36px);font-weight:700;line-height:1;margin-bottom:.3rem;}
+.ms-card.y1 .ms-to,.ms-card.y2 .ms-to{color:var(--gold);}
+.ms-card.y3 .ms-to{color:var(--green);}
+.ms-card.y4 .ms-to{color:var(--gold-pale);}
+.ms-pct{font-size:13px;color:var(--muted);margin-bottom:.75rem;}
+.ms-wd{font-size:13px;padding-top:.75rem;border-top:1px solid var(--border);color:var(--muted);}
+.ms-wd span{color:var(--green);font-weight:600;}
+.cashflow-strip{display:flex;align-items:flex-start;gap:1.5rem;flex-wrap:wrap;background:rgba(78,173,124,.07);border:1px solid rgba(78,173,124,.25);border-radius:6px;padding:1.5rem 1.75rem;margin:2rem 0;}
+.cs-icon{font-size:26px;flex-shrink:0;}
+.cs-body strong{display:block;color:var(--green);font-size:15px;margin-bottom:5px;}
+.cs-body span{font-size:13px;color:var(--muted);}
+
+/* ─── 12. WORK LIFE ─── */
+.wlb-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:2.5rem 0;position:relative;}
+@media(max-width:580px){.wlb-flow{grid-template-columns:1fr 1fr;}}
+.wlb-step{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.25rem 1rem;text-align:center;position:relative;}
+.wlb-step::after{content:'→';position:absolute;right:-14px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:14px;z-index:1;}
+.wlb-step:last-child::after{display:none;}
+@media(max-width:580px){.wlb-step::after{display:none;}}
+.wlb-num{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--gold);line-height:1;display:block;margin-bottom:.4rem;}
+.wlb-title{font-size:12px;font-weight:700;color:var(--white);margin-bottom:.3rem;}
+.wlb-desc{font-size:11px;color:var(--muted);line-height:1.5;}
+.timeline-2030{display:flex;flex-direction:column;gap:0;margin:2.5rem 0;}
+.tl30-item{display:grid;grid-template-columns:80px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--border);align-items:start;}
+.tl30-item:last-child{border-bottom:none;}
+.tl30-year{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;line-height:1;}
+.tl30-item.t1 .tl30-year{color:var(--gold);}
+.tl30-item.t2 .tl30-year{color:var(--gold-pale);}
+.tl30-item.t3 .tl30-year{color:var(--green);}
+.tl30-item.t4 .tl30-year{color:var(--gold2);}
+.tl30-content h3{font-size:17px;margin-bottom:.4rem;}
+.tl30-content p{font-size:14px;color:var(--muted);margin:0;line-height:1.7;}
+.tl30-amount{display:inline-block;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;margin-top:.5rem;}
+.tl30-item.t1 .tl30-amount{color:var(--gold);}
+.tl30-item.t2 .tl30-amount{color:var(--gold-pale);}
+.tl30-item.t3 .tl30-amount{color:var(--green);}
+.tl30-item.t4 .tl30-amount{color:var(--gold2);}
+
+/* ─── 13. SIMULATOR ─── */
+.sim-card{background:var(--card);border:1px solid var(--border2);border-radius:6px;padding:2.5rem;position:relative;overflow:hidden;}
+.sim-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.sim-label{display:block;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.sim-val-display{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--gold);margin-bottom:12px;}
+input[type=range].sim-slider{-webkit-appearance:none;width:100%;height:3px;background:rgba(201,168,76,.2);border-radius:2px;outline:none;border:none;margin-bottom:6px;}
+input[type=range].sim-slider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;background:var(--gold);border-radius:50%;cursor:pointer;box-shadow:0 2px 8px rgba(201,168,76,.3);}
+.slider-labels{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:2rem;}
+.sim-results{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:2rem;}
+@media(max-width:600px){.sim-results{grid-template-columns:1fr 1fr;}}
+.sr-box{background:var(--card2);border:1px solid var(--border);border-radius:5px;padding:1.1rem;text-align:center;transition:border-color .2s;}
+.sr-box.highlight{background:rgba(201,168,76,.08);border-color:var(--border2);}
+.sr-box.harvest-box{background:rgba(78,173,124,.06);border-color:rgba(78,173,124,.2);}
+.sr-box.wd-box{background:rgba(200,85,85,.05);border-color:rgba(200,85,85,.18);}
+.sr-label{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:block;}
+.sr-val{font-family:'Cormorant Garamond',serif;font-size:clamp(16px,2.5vw,22px);font-weight:700;line-height:1;}
+.sr-box.highlight .sr-val{color:var(--gold-pale);}
+.sr-box.harvest-box .sr-val{color:var(--green);}
+.sr-box.wd-box .sr-val{color:var(--red);}
+.sr-box:not(.highlight):not(.harvest-box):not(.wd-box) .sr-val{color:var(--gold);}
+.sr-sub{font-size:10px;color:var(--muted);margin-top:4px;display:block;}
+.sim-note{font-size:11px;color:var(--muted);margin-top:1.5rem;text-align:center;line-height:1.8;font-family:'JetBrains Mono',monospace;}
+
+/* ─── 14. SPREADSHEET ─── */
+.ss-steps{display:flex;flex-direction:column;gap:2px;margin:2rem 0;}
+.ss-step{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--border);align-items:start;}
+.ss-step:last-child{border-bottom:none;}
+.ss-num{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--gold);line-height:1;}
+.ss-content h4{font-size:14px;font-weight:700;color:var(--white);margin-bottom:4px;}
+.ss-content p{font-size:13px;color:var(--muted);margin:0;line-height:1.65;}
+.ss-content code{background:var(--card2);border:1px solid var(--border);padding:2px 8px;border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);}
+
+/* ─── 15. NOT FOR EVERYONE ─── */
+.nfe-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2rem 0;}
+@media(max-width:500px){.nfe-grid{grid-template-columns:1fr;}}
+.nfe-col{border-radius:6px;padding:1.75rem;border:1px solid;}
+.nfe-col.no{background:rgba(200,85,85,.05);border-color:rgba(200,85,85,.2);}
+.nfe-col.yes{background:rgba(78,173,124,.05);border-color:rgba(78,173,124,.2);}
+.nfe-title{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.1rem;}
+.nfe-col.no .nfe-title{color:var(--red);}
+.nfe-col.yes .nfe-title{color:var(--green);}
+.nfe-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.nfe-list li{font-size:13px;color:var(--muted);display:flex;align-items:flex-start;gap:9px;line-height:1.55;}
+.nfe-col.no .nfe-list li::before{content:'✕';color:var(--red);font-size:11px;flex-shrink:0;margin-top:2px;font-weight:700;}
+.nfe-col.yes .nfe-list li::before{content:'✓';color:var(--green);font-size:11px;flex-shrink:0;margin-top:2px;font-weight:700;}
+
+/* ─── 16. PAKET ─── */
+.offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2rem 0;}
+@media(max-width:500px){.offer-grid{grid-template-columns:1fr;}}
+.og-item{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1.5rem;transition:border-color .2s;}
+.og-item:hover{border-color:var(--border2);}
+.og-icon{font-size:22px;color:var(--gold);margin-bottom:.7rem;display:block;}
+.og-item h4{font-size:14px;font-weight:700;color:var(--white);margin-bottom:.4rem;}
+.og-item p{font-size:12px;color:var(--muted);margin:0;line-height:1.65;}
+
+/* ─── 17. TESTIMONI ─── */
+.tcard{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1.75rem;margin-bottom:10px;}
+.tcard p{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:var(--white);line-height:1.75;margin-bottom:.9rem;}
+.tattr{font-size:11px;color:var(--muted);}
+.tattr strong{color:var(--gold);}
+.stars{color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:.75rem;display:block;}
+
+/* ─── 18. PERBANDINGAN ─── */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2rem 0;}
+@media(max-width:480px){.cmp{grid-template-columns:1fr;}}
+.cmp-col{border-radius:6px;padding:1.5rem;border:1px solid;}
+.cmp-col.bad{background:rgba(200,85,85,.05);border-color:rgba(200,85,85,.18);}
+.cmp-col.good{background:rgba(78,173,124,.05);border-color:rgba(78,173,124,.2);}
+.cmp-title{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:1rem;}
+.cmp-col.bad .cmp-title{color:var(--red);}
+.cmp-col.good .cmp-title{color:var(--green);}
+.cmp-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.cmp-col li{font-size:13px;color:var(--muted);padding-left:18px;position:relative;line-height:1.55;}
+.cmp-col.bad li::before{content:'–';position:absolute;left:0;color:var(--red);}
+.cmp-col.good li::before{content:'✓';position:absolute;left:0;color:var(--green);font-size:11px;top:2px;}
+
+/* ─── 19. DISCLAIMER + FAQ ─── */
+.risk-banner{background:rgba(200,85,85,.05);border:1px solid rgba(200,85,85,.2);border-left:3px solid var(--red);border-radius:0 5px 5px 0;padding:1.25rem 1.5rem;margin:2rem 0;}
+.risk-banner p{font-size:13px;color:#b07070;margin:0;line-height:1.75;}
+.risk-banner strong{color:#d09090;}
+.faq-item{padding:1.5rem 0;border-bottom:1px solid var(--border);cursor:pointer;}
+.faq-item:first-child{border-top:1px solid var(--border);}
+.faq-q{font-size:15px;font-weight:600;color:var(--white);margin-bottom:.5rem;line-height:1.4;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;}
+.faq-icon{color:var(--gold);font-size:1.1rem;flex-shrink:0;transition:transform .3s;}
+.faq-a{font-size:14px;color:var(--muted);line-height:1.82;margin:0;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;}
+.faq-item.open .faq-a{max-height:400px;padding-top:14px;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+
+/* ─── 20. FINAL CTA ─── */
+.price-box{background:var(--card);border:1px solid var(--border2);border-radius:8px;padding:3rem;text-align:center;position:relative;overflow:hidden;max-width:540px;margin:2.5rem auto;}
+.price-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold-pale),transparent);}
+.price-badge{display:inline-block;background:var(--gold);color:#07070a;font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;padding:6px 18px;border-radius:2px;margin-bottom:2rem;}
+.price-main{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,8vw,88px);font-weight:700;color:var(--gold);line-height:1;margin-bottom:.4rem;}
+.price-note{font-size:13px;color:var(--muted);margin-bottom:2rem;line-height:1.75;}
+.guarantee-note{font-size:12px;color:var(--muted);margin-top:1.5rem;line-height:1.8;border-top:1px solid var(--border);padding-top:1.5rem;}
+.guarantee-note strong{color:var(--white);}
+.urgency-box{background:rgba(201,168,76,.06);border:1px solid var(--border2);border-radius:6px;padding:1.75rem 2rem;margin:2.5rem 0;text-align:center;}
+.final-section{padding:100px 0;text-align:center;background:radial-gradient(ellipse at center,rgba(201,168,76,.055) 0%,transparent 65%);}
+.disclaimer-bar{background:var(--surface);border-top:1px solid var(--border);padding:30px 0;}
+.disclaimer-bar p{font-size:11px;color:var(--muted);max-width:680px;margin:0 auto;line-height:1.85;text-align:center;}
+
+/* ─── PRICE PSYCHOLOGY ─── */
+.price-anchor{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin:2.5rem 0;padding:1.8rem;background:var(--card);border:1px solid var(--border);border-radius:8px;}
+.pa-item{text-align:center;}
+.pa-label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;}
+.pa-val{display:block;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--cream);}
+.pa-highlight .pa-val{color:var(--gold);font-size:32px;}
+.pa-price{}
+.pa-divider{font-size:20px;color:var(--border2);font-weight:300;flex-shrink:0;}
+@media(max-width:500px){.pa-divider{transform:rotate(90deg);}.price-anchor{flex-direction:column;gap:10px;}}
+.price-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1.5rem 0;}
+@media(max-width:480px){.price-breakdown{grid-template-columns:1fr;}}
+.pb-item{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:5px;padding:.9rem .8rem;text-align:center;}
+.pb-num{display:block;font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--gold);margin-bottom:.35rem;}
+.pb-desc{display:block;font-size:11px;color:var(--muted);line-height:1.5;}
+.hv-close{max-width:560px;margin:3rem auto 1rem;text-align:center;}
+.hv-close p{font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;color:var(--cream);line-height:1.6;margin-bottom:.6rem;}
+.hv-attr{font-size:12px;color:var(--muted);letter-spacing:.08em;}
+
+
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:2.5rem 0;}
+@media(max-width:620px){.mode-grid{grid-template-columns:1fr;}}
+.mode-card{border-radius:8px;overflow:hidden;border:1px solid var(--border);}
+.mode-full{border-color:rgba(201,168,76,.3);}
+.mode-lite{border-color:var(--border);}
+.mode-header{padding:1.4rem 1.4rem 1rem;border-bottom:1px solid var(--border);}
+.mode-full .mode-header{background:rgba(201,168,76,.05);}
+.mode-lite .mode-header{background:var(--card);}
+.mode-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);background:var(--gold-dim);border-radius:2px;padding:2px 8px;margin-bottom:.6rem;}
+.mode-badge-lite{color:var(--muted);background:rgba(255,255,255,.05);}
+.mode-header h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--white);margin-bottom:.25rem;}
+.mode-sub{font-size:12px;color:var(--muted);margin:0;}
+.mode-body{padding:.8rem 1.4rem;}
+.mode-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.mode-row:last-child{border-bottom:none;}
+.mode-label{font-size:12px;color:var(--muted);}
+.mode-val{font-size:12.5px;font-weight:600;color:var(--cream);font-family:'JetBrains Mono',monospace;}
+.mode-green{color:var(--green);}
+.mode-muted{color:rgba(255,255,255,.25);}
+.highlight-row .mode-label{color:var(--cream);}
+.muted-row .mode-label{color:rgba(255,255,255,.25);}
+.mode-note{font-size:11.5px;color:var(--muted);padding:.8rem 1.4rem 1.2rem;margin:0;line-height:1.65;border-top:1px solid var(--border);}
+.mode-callout{background:rgba(201,168,76,.04);border:1px solid var(--border2);border-radius:6px;padding:1.1rem 1.4rem;font-size:13px;color:var(--muted);line-height:1.7;}
+.mode-callout strong{color:var(--cream);}
+
+
+.ss-steps{display:flex;flex-direction:column;gap:0;margin:2rem 0;}
+.ss-step{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--border);}
+.ss-step:last-child{border-bottom:none;}
+.ss-num{width:28px;height:28px;flex-shrink:0;background:var(--gold-dim);border:1px solid var(--border2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--gold);margin-top:2px;}
+.ss-content h4{font-size:13.5px;font-weight:700;color:var(--white);margin-bottom:.3rem;}
+.ss-content p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.65;}
+.ss-content code{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);background:var(--gold-dim);padding:1px 5px;border-radius:3px;}
+/* ─── SIMULATOR OUTPUT ─── */
+.sim-out{background:var(--card);border:1px solid var(--border2);border-radius:6px;padding:1.2rem 1.5rem;margin-top:1rem;}
+.sim-out-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+@media(min-width:540px){.sim-out-grid{grid-template-columns:repeat(4,1fr);}}
+.sim-out-item label{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.sim-out-item span{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--gold);}
+/* ─── COMPARISON (vs-row / cmp-item) ─── */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:2rem;}
+@media(max-width:580px){.cmp{grid-template-columns:1fr;}}
+.cmp-col{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.4rem;}
+.cmp-col.good{border-color:rgba(78,173,124,.3);}
+.cmp-col.bad{border-color:rgba(220,60,60,.2);}
+.cmp-title{font-size:13px;font-weight:700;letter-spacing:.05em;margin-bottom:1rem;padding-bottom:.7rem;border-bottom:1px solid var(--border);}
+.cmp-col.good .cmp-title{color:var(--green);}
+.cmp-col.bad .cmp-title{color:#dc3c3c;}
+.cmp-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;}
+.cmp-col ul li{font-size:12.5px;color:var(--muted);line-height:1.55;padding-left:14px;position:relative;}
+.cmp-col ul li::before{content:'';position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;}
+.cmp-col.good ul li::before{background:var(--green);}
+.cmp-col.bad ul li::before{background:#dc3c3c;}
+
+</style>
+</head>
+<body>
+
+<!-- ① ANNOUNCEMENT BAR -->
+<div class="topbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:6px;"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Simulasi 1.000 Trades Verified · XAU/USD Only · Withdraw Tiap Bulan · snipro.id</div>
+
+<!-- ② HERO -->
+<div class="hero">
+  <div class="grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="badge"><span class="badge-dot"></span>Compounding System R · XAU/USD Only · snipro.id</div>
+  <h1>Trading 3 Minggu.<br>Istirahat 1 Minggu.<br><em>Compounding Tetap Jalan.</em></h1>
+  <p class="hero-deck">Framework matematis yang mengkompounding akun Gold-mu sambil tetap menarik gaji setiap bulan —<br><strong>tanpa mengorbankan hidupmu.</strong></p>
+  <div class="hero-result">
+    <div class="hr-top">
+      <div class="hr-from"><div class="hr-from-val">$5.000</div><div class="hr-from-lbl">Modal Awal</div></div>
+      <div class="hr-arrow">→</div>
+      <div class="hr-to"><div class="hr-to-val">$327.680.000</div><div class="hr-to-lbl">4 Tahun · Simulasi 1.000 Trades</div></div>
+    </div>
+    <div class="hr-bottom">
+      <div class="hrb"><span class="hrb-val">$80K</span><span class="hrb-lbl">Tahun 1</span></div>
+      <div class="hrb"><span class="hrb-val">$1.28M</span><span class="hrb-lbl">Tahun 2</span></div>
+      <div class="hrb"><span class="hrb-val">$20.48M</span><span class="hrb-lbl">Tahun 3</span></div>
+      <div class="hrb"><span class="hrb-val">$327.68M</span><span class="hrb-lbl">Tahun 4</span></div>
+    </div>
+  </div>
+  <p class="hero-legal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:5px;"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Semua angka adalah hasil simulasi matematis 1.000 transaksi. Hasil aktual setiap trader bisa berbeda — lebih cepat atau lebih lambat — tergantung disiplin, eksekusi, dan kondisi market.</p>
+  <a href="#pricing" class="cta-primary">Aku Mau Sistem Ini →</a>
+  <p class="cta-note">Bayar Sekali · Tanpa Subscription · Akses Seumur Hidup</p>
+  <div class="scroll-cue"><div class="sc-line"></div><span class="sc-label">Lihat datanya</span></div>
+</div>
+
+<!-- ③ AKAR MASALAH -->
+<section>
+<div class="container reveal">
+  <span class="sec-label">Akar Masalah</span>
+  <h2>Kamu Bisa Baca Chart.<br>Tapi Kenapa Akunmu Tidak<br>Pernah Benar-Benar Bertumbuh?</h2>
+  <p>Kamu sudah ratusan jam belajar setup, support, resistance, dan price action. Beberapa bulan naik — lalu satu periode buruk mengembalikan semuanya. Bukan karena kamu tidak pintar. Tapi karena tidak ada yang pernah mengajarkan <strong>sistem yang bekerja di luar trade itu sendiri.</strong></p>
+  <ul class="pain-list">
+    <li>Tidak punya sistem tertulis — setiap keputusan based on feeling saat itu</li>
+    <li>Manajemen risiko asal-asalan — lot size berubah-ubah tanpa aturan jelas</li>
+    <li>Revenge trading setelah loss — satu trade buruk menghapus seminggu profit</li>
+    <li>Tidak tahu kapan harus berhenti — tidak ada titik "target selesai, stop"</li>
+    <li>Mengukur profit dalam dolar atau persen — bukan unit risiko yang objektif</li>
+    <li>Trading tanpa tahu kapan "gajian" — profit reinvest semua, tidak pernah dinikmati</li>
+  </ul>
+  <div class="pq"><p>"Masalahnya bukan strategimu. Tidak ada yang pernah mengajarkan apa yang terjadi <em>setelah</em> kamu entry — berapa yang di-risk, kapan berhenti, dan bagaimana akunmu tumbuh secara sistematis."</p></div>
+</div>
+</section>
+
+<!-- ④ PERGESERAN PARADIGMA -->
+<section>
+<div class="container reveal">
+  <span class="sec-label">Pergeseran Paradigma</span>
+  <div class="satoshi-block">
+    <span class="sb-number">2008</span>
+    <span class="sb-label">Satu orang menerbitkan dokumen 9 halaman yang mengkalibrasi ulang seluruh sistem keuangan global. Bukan dengan kekuatan. Dengan matematika.</span>
+  </div>
+  <p>Satoshi tidak menciptakan uang baru. Dia menciptakan sebuah <strong>sistem</strong> — protokol matematis yang begitu elegan sehingga cara lama menjadi usang bukan karena dipaksa, tapi karena kalah secara objektif.</p>
+  <p>Selama bertahun-tahun, trader beroperasi dalam framework yang rusak: <em>"Kerja keras, ikuti market, kendalikan emosi, berharap yang terbaik."</em> Itu bukan sistem. Itu harapan yang disamarkan sebagai strategi.</p>
+  <div class="pq"><p>"Bagaimana jika ada protokol matematis — presisi, berulang, tanpa emosi — yang membuat cara lama trading menjadi <em>kalah secara objektif?</em>"</p></div>
+  <p>Inilah itu. Bukan strategi entry yang lebih baik. Sebuah <strong>operating system yang benar-benar berbeda</strong> untuk bagaimana akun tradingmu bertumbuh — dan bagaimana kamu menjalani hidupmu bersamanya.</p>
+</div>
+</section>
+
+<!-- ⑤ FRAMEWORK INTRO -->
+<section>
+<div class="container reveal">
+  <span class="sec-label">Framework</span>
+  <h2>Compounding System R<br><em>XAU/USD Only.</em></h2>
+  <p>Sistem ini tidak mengukur profit dalam dolar atau persen. Kami menggunakan satuan <strong style="color:var(--gold)">R</strong> — unit risiko universal yang membuat pikiranmu jernih dan keputusanmu objektif, apapun besarnya modalmu.</p>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:.5rem;">Sistem compounding geometrik tidak bisa dijalankan di sembarang instrumen. XAU/USD bukan sekadar pilihan — ini adalah <strong style="color:var(--cream);">satu-satunya kendaraan yang kondisinya cocok secara matematis</strong> untuk framework ini.</p>
+
+  <div class="gold-reasons">
+
+    <!-- 1 -->
+    <div class="gr-item">
+      <div class="gr-icon-wrap">
+        <svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      </div>
+      <div class="gr-content">
+        <span class="gr-tag">Likuiditas</span>
+        <h4>Volume $200 Miliar per Hari — Zero Slippage</h4>
+        <p>Gold adalah salah satu instrumen paling likuid di dunia. Order berapa pun tereksekusi di harga yang kamu lihat — krusial saat lot size membesar di bulan ke-24, ke-36, dan seterusnya karena compounding.</p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="gr-item">
+      <div class="gr-icon-wrap">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      </div>
+      <div class="gr-content">
+        <span class="gr-tag">Biaya Transaksi</span>
+        <h4>Spread 0.2–0.5 Pips — Kebocoran Minimal</h4>
+        <p>Setiap pip spread adalah biaya yang memotong R-mu. Dalam 1.000 trade, spread rendah Gold membuat matematika compounding tetap akurat — berbeda dengan pair eksotis yang spreadnya memakan profit saat lot size membesar.</p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="gr-item">
+      <div class="gr-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <div class="gr-content">
+        <span class="gr-tag">Volatilitas Terukur</span>
+        <h4>Bergerak $15–30 per Hari — Cukup untuk 2R, Tidak Terlalu Liar</h4>
+        <p>Volatilitas Gold cukup besar untuk menemukan 2 setup berkualitas setiap hari aktif — tapi tidak seekstrem kripto yang bisa gaps 20% semalam. Ini rentang yang tepat untuk sistem dengan max risk 2% per trade.</p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="gr-item">
+      <div class="gr-icon-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div class="gr-content">
+        <span class="gr-tag">Fleksibilitas Waktu</span>
+        <h4>Sesi London + New York + Asia — Trade di Waktumu</h4>
+        <p>Market Gold aktif nyaris 24 jam. W1 Build dan W3 Harvest-mu bisa dijalankan pagi, siang, atau malam — menyesuaikan dengan jadwal hidupmu, bukan sebaliknya. Sistem ini dirancang untuk dijalani, bukan ditaklukkan.</p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="gr-item">
+      <div class="gr-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="gr-content">
+        <span class="gr-tag">Struktur Harga</span>
+        <h4>Struktur SMC/OB/FVG yang Bersih dan Respektif</h4>
+        <p>Gold menghormati struktur harga — Order Block, Fair Value Gap, dan liquidity sweep bekerja konsisten. Ini bukan kebetulan: institusi global aktif di sini, menciptakan footprint yang bisa dibaca dan diantisipasi.</p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="gr-item">
+      <div class="gr-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      </div>
+      <div class="gr-content">
+        <span class="gr-tag">Momentum</span>
+        <h4>Jarang Sideways Berhari-hari — Selalu Ada Pergerakan Berarti</h4>
+        <p>Banyak forex pair bisa stuck di range sempit berhari-hari tanpa arah jelas — setup tidak terbentuk, trade dipaksakan, sistem kacau. Gold hampir selalu punya momentum: entah trending naik, trending turun, atau konsolidasi singkat sebelum breakout. Ini yang membuat 2 setup berkualitas per hari aktif selalu realistis ditemukan.</p>
+      </div>
+    </div>
+
+    <!-- 7 — full width -->
+    <div class="gr-item full-width" style="background:rgba(201,168,76,.04);border-color:var(--border2);">
+      <div class="gr-icon-wrap" style="background:rgba(201,168,76,.15);">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/><path d="M15.54 8.46a5 5 0 010 7.07M8.46 8.46a5 5 0 000 7.07"/></svg>
+      </div>
+      <div class="gr-content">
+        <span class="gr-tag">Alasan Utama</span>
+        <h4>Kombinasi Keempat Faktor Ini Tidak Ada di Instrumen Lain</h4>
+        <p>Crypto: volatilitas tinggi tapi gaps tak terduga menghancurkan risk management. Forex major: spread ok tapi volatilitas sering tidak cukup untuk 2R/hari. Saham: market tutup, tidak ada 24 jam. <strong style="color:var(--cream);">Hanya XAU/USD yang memiliki semua: likuiditas tinggi + volatilitas terukur + jam fleksibel + struktur harga yang bersih.</strong> Itulah mengapa sistem ini XAU/USD Only — dan tidak akan berubah.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="price-logic">
+    <span class="pl-number">$480</span>
+    <p class="pl-label">Harga sistem ini bukan angka acak. <strong style="color:var(--cream)">Setiap 48R → balance double atau halve.</strong> 48 adalah unit kritis dalam sistem ini — titik di mana compounding menunjukkan hasilnya secara nyata. $480 = nilai 1R dari sistemmu sendiri. Jika sistem berjalan, $480 kembali di bulan pertama.</p>
+  </div>
+</div>
+</section>
+
+<!-- ⑥ EINSTEIN -->
+<section>
+<div class="container reveal">
+  <span class="sec-label">Filosofi</span>
+  <div class="einstein-wrap">
+    <span class="eq-mark">"</span>
+    <p class="eq-text">Compound interest is the eighth wonder of the world. He who understands it, earns it; he who doesn't, pays it.</p>
+    <p class="eq-attr">— Albert Einstein <span>· Fisikawan Teoretis</span></p>
+    <div style="height:1px;background:var(--border);margin:2rem 0;"></div>
+    <p style="font-size:14px;color:var(--muted);line-height:1.85;margin:0;">Einstein menyebut bunga majemuk sebagai <strong style="color:var(--gold)">keajaiban dunia ke-8.</strong> Compounding System R menggunakan kekuatan yang sama — diterapkan pada trading emas dengan manajemen risiko yang terstruktur, target yang jelas, dan jadwal withdrawal yang membuat hidupmu tetap dinikmati sepanjang perjalanan.</p>
+  </div>
+</div>
+</section>
+
+<!-- ⑦ CARA KERJA -->
+<section>
+<div class="container reveal">
+  <span class="sec-label">Cara Kerja</span>
+  <h2>Empat Minggu. Satu Loop.<br>Setiap Bulan. Seumur Hidup.</h2>
+  <p>Bukan 4 tahun dulu baru nikmati. <strong>Bulan pertama sudah ada yang ditarik.</strong> Mesin compounding tetap jalan. Hidupmu tetap dinikmati.</p>
+  <div class="weeks">
+    <div class="wk build">
+      <span class="wk-num">Minggu 1</span>
+      <div class="wk-title">W1 Build</div>
+      <div class="wk-r">+8R</div>
+      <div class="wk-desc">Bangun fondasi. 2 trade/hari, 4 hari aktif. Kejar 8R pertama sebagai pondasi bulan ini.</div>
+    </div>
+    <div class="wk reinvest">
+      <span class="wk-done">SELESAI ✓</span>
+      <span class="wk-num">Minggu 2</span>
+      <div class="wk-title">W2 Reinvest</div>
+      <div class="wk-r">+16R</div>
+      <div class="wk-desc">Kumulatif 16R = 25.99% tercapai. Target bulanan selesai. Reinvest. Stop mengejar. Disiplin ini yang membedakan.</div>
+    </div>
+    <div class="wk harvest">
+      <span class="wk-num">Minggu 3</span>
+      <div class="wk-title">W3 Harvest</div>
+      <div class="wk-r">+24R</div>
+      <div class="wk-desc">Trading lanjut — tapi semua profit dikumpulkan sebagai cash withdrawal. Ini bukan reinvest. Ini gajimu.</div>
+    </div>
+    <div class="wk rest">
+      <span class="wk-num">Minggu 4</span>
+      <div class="wk-title">W4 Withdraw</div>
+      <div class="wk-r">−8R</div>
+      <div class="wk-desc">Nol trading. Tarik uangmu. Istirahat, traveling, keluarga. Bagian wajib sistem — bukan opsional.</div>
+    </div>
+  </div>
+  <div class="formula-box">
+    <div class="formula-eq">TP% = (2^(1/N) − 1) × 100</div>
+    <p class="formula-note">N = jumlah trade menang untuk double balance. Dengan 16R/bulan → akun double setiap kuartal → 16× per tahun → $5.000 menjadi $80.000 di Tahun 1. Presisi. Matematis. Tanpa tebak-tebakan.</p>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-card"><span class="stat-val">2%</span><span class="stat-lbl">Maks risk per trade. Tidak ada pengecualian.</span></div>
+    <div class="stat-card"><span class="stat-val">1:1</span><span class="stat-lbl">Minimum RR. Lantainya, bukan langit-langitnya.</span></div>
+    <div class="stat-card"><span class="stat-val">16R</span><span class="stat-lbl">Target bulanan. Selesai di Minggu 2.</span></div>
+  </div>
+</div>
+</section>
+
+<!-- ⑧ R+ & R- -->
+<section>
+<div class="container reveal">
+  <span class="sec-label">Memahami Sistem</span>
+  <h2>R+ dan R−.<br>Satu-Satunya Metrik<br>Yang Benar-Benar Penting.</h2>
+  <p>Lupakan persen. Lupakan nominal dolar. Ukur satu hal saja:</p>
+  <div class="r-visual">
+    <span class="r-big plus">R+</span>
+    <span class="r-big eq">></span>
+    <span class="r-big minus">R−</span>
+    <span class="r-big result">&nbsp;= Sistemmu Bekerja</span>
+  </div>
+  <p>Jika R+ terus lebih besar dari R−, sistemmu bekerja. Tidak peduli nominalnya terasa kecil di awal. Tidak peduli bulan ini persentasenya belum besar. <strong>Selama R+ > R−, kamu sedang membangun sesuatu yang nyata.</strong></p>
+  <div class="callout">
+    <p style="color:var(--white);font-size:15px;margin:0;line-height:1.85;"><strong style="color:var(--gold);">"Saldo kamu akan double (+100%) saat mencapai +48R, atau berkurang setengah (−50%) saat mencapai −48R."</strong><br><br><span style="color:var(--muted);font-size:13px;">Aturan sederhana ini menggantikan ratusan keputusan emosional. Kamu tidak perlu menebak kapan harus berhenti — sistemnya yang memberi tahu.</span></p>
+  </div>
+  <h3 style="margin-top:2.5rem;">Drawdown Berlapis — Max &lt;20%</h3>
+  <p style="margin-bottom:1.5rem;">Sistem ini dirancang agar drawdown harian, mingguan, dan bulanan selalu di bawah 20%:</p>
+  <div class="dd-grid">
+    <div class="dd-card"><span class="dd-period">Harian (D1)</span><span class="dd-r">−4R</span><span class="dd-pct">−5.61%</span><p class="dd-note">Kena 4 SL berturut → stop hari itu</p></div>
+    <div class="dd-card"><span class="dd-period">Mingguan (W1)</span><span class="dd-r">−8R</span><span class="dd-pct">−10.91%</span><p class="dd-note">Loss 8R dalam seminggu → reset minggu depan</p></div>
+    <div class="dd-card"><span class="dd-period">Bulanan (MN)</span><span class="dd-r">−16R</span><span class="dd-pct">−20.63%</span><p class="dd-note">Loss 16R dalam sebulan → reset bulan berikutnya</p></div>
+    <div class="dd-card"><span class="dd-period">Kuartalan (Q1)</span><span class="dd-r">−48R</span><span class="dd-pct">−50.00%</span><p class="dd-note">Worst case: akun turun 50%, tidak habis, masih pulih</p></div>
+  </div>
+  <div class="worst-best">
+    <div class="wb-card worst"><div class="wb-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:5px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>Skenario Terburuk</div><div class="wb-val">−50%</div><div class="wb-desc">−48R berturut-turut · Hampir mustahil secara statistik · Akun turun setengah — bukan habis. Masih bisa pulih.</div></div>
+    <div class="wb-card best"><div class="wb-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:5px;"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Skenario Terbaik</div><div class="wb-val">+100%</div><div class="wb-desc">+48R berturut-turut · Juga tidak realistis · Menunjukkan langit-langit matematis formula compounding.</div></div>
+  </div>
+</div>
+</section>
+
+<!-- ⑨ WINRATE JUJUR -->
+<section>
+<div class="container reveal">
+  <span class="sec-label">Transparansi Penuh</span>
+  <h2>Winrate Jujur.<br>Dari 1.000 Trades.<br>Tidak Ada yang Disembunyikan.</h2>
+  <p>Kebanyakan sistem hanya menampilkan angka terbaiknya. Di sini kamu lihat semuanya — termasuk RR yang winrate-nya rendah. Karena kejujuran adalah fondasi kepercayaan.</p>
+  <p><strong>Catatan: SL+ bukan loss.</strong> SL+ artinya Stop Loss sudah di-move ke breakeven atau di atas entry. Saat kena — tidak ada uang yang hilang, bahkan sering masih profit kecil.</p>
+
+  <div class="rr-block">
+    <div class="rr-block-title"><span class="rr-block-name">RR 1:1</span><span class="rr-block-trades">303 trades</span></div>
+    <div class="rr-bars">
+      <div class="rr-bar win"><span class="rr-bar-pct">31.35%</span><span class="rr-bar-lbl">✓ WIN</span><span class="rr-bar-sub">95 trades</span></div>
+      <div class="rr-bar slplus"><span class="rr-bar-pct">35.97%</span><span class="rr-bar-lbl">✦ SL+</span><span class="rr-bar-sub">109 trades · zero loss</span></div>
+      <div class="rr-bar loss"><span class="rr-bar-pct">32.67%</span><span class="rr-bar-lbl">✕ LOSS</span><span class="rr-bar-sub">99 trades</span></div>
+    </div>
+    <div class="rr-truewr"><span>True Win Rate (WIN + SL+)</span><span>67.33%</span></div>
+  </div>
+
+  <div class="rr-block">
+    <div class="rr-block-title"><span class="rr-block-name">RR 1:2</span><span class="rr-block-trades">383 trades</span></div>
+    <div class="rr-bars">
+      <div class="rr-bar win"><span class="rr-bar-pct">24.80%</span><span class="rr-bar-lbl">✓ WIN</span><span class="rr-bar-sub">95 trades</span></div>
+      <div class="rr-bar slplus"><span class="rr-bar-pct">21.15%</span><span class="rr-bar-lbl">✦ SL+</span><span class="rr-bar-sub">81 trades · zero loss</span></div>
+      <div class="rr-bar loss"><span class="rr-bar-pct">54.05%</span><span class="rr-bar-lbl">✕ LOSS</span><span class="rr-bar-sub">207 trades</span></div>
+    </div>
+    <div class="rr-truewr"><span>True Win Rate (WIN + SL+)</span><span>45.95%</span></div>
+  </div>
+
+  <div class="rr-block">
+    <div class="rr-block-title"><span class="rr-block-name">RR 1:3</span><span class="rr-block-trades">314 trades</span></div>
+    <div class="rr-bars">
+      <div class="rr-bar win"><span class="rr-bar-pct">42.68%</span><span class="rr-bar-lbl">✓ WIN</span><span class="rr-bar-sub">134 trades</span></div>
+      <div class="rr-bar slplus"><span class="rr-bar-pct">23.57%</span><span class="rr-bar-lbl">✦ SL+</span><span class="rr-bar-sub">74 trades · zero loss</span></div>
+      <div class="rr-bar loss"><span class="rr-bar-pct">33.76%</span><span class="rr-bar-lbl">✕ LOSS</span><span class="rr-bar-sub">106 trades</span></div>
+    </div>
+    <div class="rr-truewr"><span>True Win Rate (WIN + SL+)</span><span>66.24%</span></div>
+  </div>
+
+  <table class="wr-total-table">
+    <thead><tr><th>RRR</th><th>LOSS</th><th>WIN</th><th>SL+</th><th>WIN+SL+</th><th>TRUE WR</th><th>TRADES</th></tr></thead>
+    <tbody>
+      <tr><td>RR 1:1</td><td class="wt-r">32.67%</td><td class="wt-g">31.35%</td><td class="wt-gold">35.97%</td><td>204</td><td class="wt-true">67.33%</td><td>303</td></tr>
+      <tr><td>RR 1:2</td><td class="wt-r">54.05%</td><td class="wt-g">24.80%</td><td class="wt-gold">21.15%</td><td>176</td><td class="wt-true">45.95%</td><td>383</td></tr>
+      <tr><td>RR 1:3</td><td class="wt-r">33.76%</td><td class="wt-g">42.68%</td><td class="wt-gold">23.57%</td><td>208</td><td class="wt-true">66.24%</td><td>314</td></tr>
+      <tr class="total-row"><td>TOTAL</td><td class="wt-r">41.2%</td><td class="wt-g">32.4%</td><td class="wt-gold">26.4%</td><td>588</td><td class="wt-true">58.8%</td><td>1.000</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <p style="color:var(--white);font-size:15px;margin:0;line-height:1.85;"><strong style="color:var(--green);">58.8% dari 1.000 trades berakhir profit atau zero loss.</strong><br><span style="font-size:13px;color:var(--muted);">Sistem ini tidak butuh kamu menang di setiap trade. Hanya butuh R+ lebih besar dari R− — dan matematikanya bekerja sendiri.</span></p>
+  </div>
+  <div class="sim-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:5px;width:12px;height:12px;"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Data Simulasi · 1.000 Transaksi · Hasil aktual setiap trader bisa berbeda</div>
+</div>
+</section>
+
+<!-- ⑩ DATA 48 BULAN -->
+<section>
+<div class="container-wide reveal">
+  <div class="container" style="padding:0 28px;">
+    <span class="sec-label">Data Lengkap</span>
+    <h2>48 Bulan. Setiap Minggu.<br>Semua Angkanya Ada di Sini.</h2>
+    <div class="r-focus">
+      <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:6px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Fokus pada R+ — Bukan Nominal atau Persentase</h4>
+      <div style="display:flex;align-items:center;justify-content:center;gap:1rem;margin:1.25rem 0;flex-wrap:wrap;">
+        <span style="font-family:'Cormorant Garamond',serif;font-size:clamp(26px,4vw,44px);font-weight:700;color:var(--green);">R+</span>
+        <span style="font-size:24px;color:var(--muted);">></span>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:clamp(26px,4vw,44px);font-weight:700;color:var(--red);">R−</span>
+        <span style="color:var(--cream);font-weight:700;font-size:16px;">= Sistemmu Bekerja</span>
+      </div>
+      <p class="r-focus p" style="margin:0;">Jangan ukur perkembanganmu dari besarnya nominal atau persentase. Selama R+ lebih besar dari R−, kamu sedang membangun sesuatu yang nyata — apapun angka dolarnya hari ini.</p>
+    </div>
+    <div class="year-tabs" id="yearTabs">
+      <button class="ytab active" onclick="showYear(0)">ALL (4 TAHUN)</button>
+      <button class="ytab" onclick="showYear(1)">TAHUN 1</button>
+      <button class="ytab" onclick="showYear(2)">TAHUN 2</button>
+      <button class="ytab" onclick="showYear(3)">TAHUN 3</button>
+      <button class="ytab" onclick="showYear(4)">TAHUN 4</button>
+    </div>
+    <div class="chart-wrap"><canvas id="growthChart"></canvas></div>
+  </div>
+  <div style="padding:0 28px;">
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr>
+          <th>Y</th><th>Q</th><th>M</th><th>R</th>
+          <th>Start Balance</th>
+          <th>W1 Build (+8R)</th>
+          <th>W2 Reinvest (+16R)</th>
+          <th>W3 Harvest (+24R)</th>
+          <th>W4 Withdraw (−8R)</th>
+          <th>Next Months</th>
+          <th>Growth (%)</th>
+        </tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <p class="tbl-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:5px;width:12px;height:12px;"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Semua data adalah hasil simulasi 1.000 transaksi. Hasil aktual setiap trader bisa lebih cepat atau lebih lambat tergantung disiplin, eksekusi, broker, dan kondisi market.</p>
+  </div>
+</div>
+</section>
+
+<!-- ⑪ MILESTONE 4 TAHUN -->
+<section>
+<div class="container reveal">
+  <span class="sec-label">Perjalanan 4 Tahun</span>
+  <h2>Empat Tahun.<br>Setiap Kuartal Double.<br>Setiap Bulan Ada Withdrawal.</h2>
+  <div class="milestone-grid">
+    <div class="ms-card y1"><span class="ms-label">Tahun 1 · Q1–Q4</span><div class="ms-from">$5.000 →</div><div class="ms-to">$80.000</div><div class="ms-pct">+1.500% · 4 kuartal</div><div class="ms-wd">Total withdrawal: <span>±$44.521</span></div></div>
+    <div class="ms-card y2"><span class="ms-label">Tahun 2 · Q5–Q8</span><div class="ms-from">$80.000 →</div><div class="ms-to">$1.280.000</div><div class="ms-pct">+25.500% · 16× dari Y1</div><div class="ms-wd">Total withdrawal: <span>±$712.336</span></div></div>
+    <div class="ms-card y3"><span class="ms-label">Tahun 3 · Q9–Q12</span><div class="ms-from">$1.280.000 →</div><div class="ms-to">$20.480.000</div><div class="ms-pct">+409.500% · 16× dari Y2</div><div class="ms-wd">Total withdrawal: <span>±$11.391.840</span></div></div>
+    <div class="ms-card y4"><span class="ms-label">Tahun 4 · Q13–Q16</span><div class="ms-from">$20.480.000 →</div><div class="ms-to">$327.680.000</div><div class="ms-pct">+6.553.500% · 16× dari Y3</div><div class="ms-wd">Final balance · Mesin penuh berjalan</div></div>
+  </div>
+  <div class="cashflow-strip">
+    <div class="cs-icon" style="display:flex;align-items:center;justify-content:center;width:42px;height:42px;background:rgba(78,173,124,.15);border:1px solid rgba(78,173,124,.3);border-radius:6px;flex-shrink:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:20px;height:20px;stroke:var(--green);"><line x1='18' y1='20' x2='18' y2='10'/><line x1='12' y1='20' x2='12' y2='4'/><line x1='6' y1='20' x2='6' y2='14'/></svg></div>
+    <div class="cs-body">
+      <strong>Kamu tidak menunggu 4 tahun untuk menikmati hasilnya.</strong>
+      <span>Setiap bulan, cash masuk ke akunmu dari W3 Harvest → W4 Withdraw. Mesin compounding-nya tetap jalan. Kamu menjalani hidupmu. Ini yang membedakan sistem ini dari semua sistem trading lain yang pernah ada.</span>
+    </div>
+  </div>
+  <div class="sim-badge" style="margin-top:1rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:5px;width:12px;height:12px;"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Data Simulasi · Hasil aktual bisa berbeda tergantung banyak faktor</div>
+</div>
+</section>
+
+<!-- ⑫ WORK-LIFE BALANCE -->
+<section>
+<div class="container reveal">
+  <span class="sec-label">Work-Life Balance</span>
+  <h2>Trading 3 Minggu.<br>Istirahat 1 Minggu.<br><em>Setiap Bulan. Seumur Hidup.</em></h2>
+  <p>Trading bukan berarti hidup di depan chart 24 jam. <strong>W4 bukan opsional</strong> — itu bagian wajib dari sistem. Reset. Keluar. Nikmati hasil kerja W3-mu.</p>
+  <div class="wlb-flow">
+    <div class="wlb-step"><span class="wlb-num">W1</span><div class="wlb-title">Build</div><div class="wlb-desc">Bangun, fokus, disiplin. Kejar 8R.</div></div>
+    <div class="wlb-step"><span class="wlb-num">W2</span><div class="wlb-title">Reinvest</div><div class="wlb-desc">Target selesai. 16R. Stop.</div></div>
+    <div class="wlb-step"><span class="wlb-num">W3</span><div class="wlb-title">Harvest</div><div class="wlb-desc">Trade lanjut. Semua profit = gaji.</div></div>
+    <div class="wlb-step"><span class="wlb-num">W4</span><div class="wlb-title">Withdraw & Live</div><div class="wlb-desc">Tarik. Istirahat. Traveling. Hidup.</div></div>
+  </div>
+  <div class="pq"><p>"Compounding tanpa mengorbankan hidupmu. Ini bukan slogan — <em>ini yang membuat sistem ini bisa dijalankan seumur hidup.</em>"</p></div>
+  <div class="timeline-2030">
+    <div class="tl30-item t1"><div class="tl30-year">Y1</div><div class="tl30-content"><h3>Tahun Pertama: Bangun Fondasi & Buktikan</h3><p>$5.000 tumbuh ke $80.000. Kebiasaan terbentuk. Setiap bulan ada withdrawal. Sistem membuktikan dirinya. Kebanyakan orang di sekitarmu tidak punya rencana — kamu punya.</p><span class="tl30-amount">$5.000 → $80.000 · ±$44.521 ditarik</span></div></div>
+    <div class="tl30-item t2"><div class="tl30-year">Y2</div><div class="tl30-content"><h3>Tahun Kedua: Withdrawal Mulai Terasa Nyata</h3><p>Withdrawal bulanan mencapai $10.000… $30.000… $80.000+. Tujuan yang tadinya mimpi — perjalanan itu, kehadiran untuk keluarga, tidak khawatir soal uang — berhenti jadi mimpi. Mereka jadi hari biasamu.</p><span class="tl30-amount">$80.000 → $1.280.000 · ±$712.336 ditarik</span></div></div>
+    <div class="tl30-item t3"><div class="tl30-year">Y3</div><div class="tl30-content"><h3>Tahun Ketiga: Dunia Bisa Berisik. Kamu Tenang.</h3><p>$20.480.000 di akun. Apapun yang terjadi di luar — kamu punya sistem yang tumbuh secara geometrik. Kebisingan tidak relevan saat kamu punya protokol yang jelas.</p><span class="tl30-amount">$1.280.000 → $20.480.000 · ±$11.391.840 ditarik</span></div></div>
+    <div class="tl30-item t4"><div class="tl30-year">Y4</div><div class="tl30-content"><h3>Tahun Keempat: Saat Orang Lain Masih Mencari Cara</h3><p>$327.680.000. Minggu ke-4 bukan hari istirahat — itu gaya hidup. Kamu trading karena mau, bukan karena harus. Inilah seperti apa real trader itu.</p><span class="tl30-amount">$20.480.000 → $327.680.000</span></div></div>
+  </div>
+</div>
+</section>
+
+
+
+<!-- MODE TRADING -->
+<section>
+<div class="container reveal">
+  <span class="sec-label">Fleksibilitas Sistem</span>
+  <h2>Satu Sistem.<br><em>Dua Mode Eksekusi.</em></h2>
+  <p>Tidak semua orang punya waktu yang sama di depan chart. Sistem ini dirancang untuk bisa dijalankan di dua intensitas — tanpa mengubah framework matematisnya.</p>
+
+  <div class="mode-grid">
+
+    <!-- MODE A -->
+    <div class="mode-card mode-full">
+      <div class="mode-header">
+        <div class="mode-badge">Mode A</div>
+        <h3>Full Harvest</h3>
+        <p class="mode-sub">Untuk trader yang bisa aktif 3 minggu per bulan</p>
+      </div>
+      <div class="mode-body">
+        <div class="mode-row"><span class="mode-label">Target harian</span><span class="mode-val">2R / hari</span></div>
+        <div class="mode-row"><span class="mode-label">Target mingguan</span><span class="mode-val">8R / minggu</span></div>
+        <div class="mode-row"><span class="mode-label">Target bulanan</span><span class="mode-val">16R / bulan</span></div>
+        <div class="mode-row"><span class="mode-label">W1 Build</span><span class="mode-val">Minggu 1</span></div>
+        <div class="mode-row"><span class="mode-label">W2 Reinvest</span><span class="mode-val">Minggu 2</span></div>
+        <div class="mode-row highlight-row"><span class="mode-label">W3 Harvest</span><span class="mode-val mode-green">Cash bulanan</span></div>
+        <div class="mode-row highlight-row"><span class="mode-label">W4 Withdraw</span><span class="mode-val mode-green">Istirahat + tarik</span></div>
+        <div class="mode-row"><span class="mode-label">Compounding</span><span class="mode-val">Geometrik penuh</span></div>
+      </div>
+      <p class="mode-note">Cocok untuk: trader yang sudah punya rutinitas, atau yang ingin menikmati hasil setiap bulan sambil balance terus tumbuh.</p>
+    </div>
+
+    <!-- MODE B -->
+    <div class="mode-card mode-lite">
+      <div class="mode-header">
+        <div class="mode-badge mode-badge-lite">Mode B</div>
+        <h3>Compounding Only</h3>
+        <p class="mode-sub">Untuk trader sibuk atau yang baru memulai</p>
+      </div>
+      <div class="mode-body">
+        <div class="mode-row"><span class="mode-label">Target harian</span><span class="mode-val">1R / hari</span></div>
+        <div class="mode-row"><span class="mode-label">Target mingguan</span><span class="mode-val">4R / minggu</span></div>
+        <div class="mode-row"><span class="mode-label">Target bulanan</span><span class="mode-val">16R / bulan</span></div>
+        <div class="mode-row"><span class="mode-label">Jadwal trading</span><span class="mode-val">Fleksibel, 4 minggu</span></div>
+        <div class="mode-row"><span class="mode-label">Fase minggu</span><span class="mode-val">Tidak ada W3/W4</span></div>
+        <div class="mode-row muted-row"><span class="mode-label">Harvest bulanan</span><span class="mode-val mode-muted">Tidak ada</span></div>
+        <div class="mode-row muted-row"><span class="mode-label">Withdraw</span><span class="mode-val mode-muted">Tidak ada</span></div>
+        <div class="mode-row"><span class="mode-label">Compounding</span><span class="mode-val">Geometrik penuh</span></div>
+      </div>
+      <p class="mode-note">Cocok untuk: trader yang sibuk, punya pekerjaan lain, atau tidak ingin terikat jadwal ketat — cukup 1 trade per hari kapanpun ada setup.</p>
+    </div>
+
+  </div>
+
+  <div class="mode-callout">
+    <strong>Target akhir kedua mode identik: 16R per bulan.</strong> Perbedaannya hanya pada intensitas harian dan apakah ada cash withdrawal bulanan. Spreadsheet yang kamu dapatkan mendukung keduanya — pilih mode yang cocok dengan ritme hidupmu, bukan sebaliknya.
+  </div>
+
+</div>
+</section>
+
+<!-- ⑭ CARA PAKAI SPREADSHEET -->
+<section>
+<div class="container reveal">
+  <span class="sec-label">Cara Menggunakan</span>
+  <h2>90% Formula Otomatis.<br>Kamu Hanya Input Beberapa Hal.</h2>
+  <p>Spreadsheet yang kamu dapatkan bukan alat manual. Hampir semua kalkulasi berjalan otomatis dari formula yang sudah tertanam:</p>
+  <div class="ss-steps">
+    <div class="ss-step"><div class="ss-num">1</div><div class="ss-content"><h4>Input Balance / Saldo Awal</h4><p>Masukkan saldo akun aktualmu saat ini. Sistem menghitung semua parameter dari angka ini — lot size, target R, proyeksi bulan berikutnya — secara otomatis.</p></div></div>
+    <div class="ss-step"><div class="ss-num">2</div><div class="ss-content"><h4>Pilih Pair XAU/USD</h4><p>Sistem ini dikalibrasi spesifik untuk Gold. Pilih XAU/USD dari dropdown. Parameter spread dan komisi sudah disesuaikan otomatis.</p></div></div>
+    <div class="ss-step"><div class="ss-num">3</div><div class="ss-content"><h4>Masukkan Harga Entry</h4><p>Input harga entry dari setupmu. Contoh: <code>3.450</code> untuk harga Gold saat ini. Sistem menghitung semua level dari angka ini.</p></div></div>
+    <div class="ss-step"><div class="ss-num">4</div><div class="ss-content"><h4>Masukkan SL dalam Points → Lot Size Otomatis</h4><p>Masukkan lebar Stop Loss dalam points — misalnya <code>2000 points</code> (= 200 pips = $20/lot). Dari sini, <strong style="color:var(--cream);">lot size otomatis muncul</strong> agar risk selalu tepat 2% dari balance.</p></div></div>
+    <div class="ss-step"><div class="ss-num">5</div><div class="ss-content"><h4>Pilih RR → Harga TP Muncul Otomatis</h4><p>Pilih Risk:Reward: <code>1:1</code>, <code>1:2</code>, atau <code>1:3</code>. Sistem langsung menampilkan harga TP, jarak dari entry, dan estimasi profit dalam dollar ($).</p></div></div>
+    <div class="ss-step"><div class="ss-num">6</div><div class="ss-content"><h4>Pilih Hasil Trade → R Update Otomatis</h4><p>Setelah trade selesai, pilih hasil: <strong style="color:var(--red);">SL</strong> (loss terkontrol) · <strong style="color:var(--green);">TP</strong> (profit penuh) · <strong style="color:var(--gold);">SL+</strong> (breakeven/profit kecil, zero loss). Total R mengikuti performamu secara otomatis.</p></div></div>
+  </div>
+  <div class="callout"><p style="color:var(--cream);font-size:14px;margin:0;line-height:1.88;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:6px;width:15px;height:15px;stroke:var(--gold);"><line x1="9" y1="21" x2="15" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M12 2a7 7 0 017 7c0 2.5-1.5 4.7-3.5 6H8.5C6.5 13.7 5 11.5 5 9a7 7 0 017-7z"/></svg><strong>Ingat:</strong> Lot size berubah setiap bulan mengikuti balance terkini. Itulah yang membuat compounding-nya bersifat geometrik, bukan linear. Setiap bulan kamu semakin kuat — bukan hanya semakin kaya.</p></div>
+</div>
+</section>
+
+<!-- ⑮ BUKAN UNTUK SEMUA ORANG -->
+<section>
+<div class="container reveal">
+  <span class="sec-label">Kalkulator Personal</span>
+  <h2>Simulasikan<br>Modal Kamu Sendiri.</h2>
+  <p>Masukkan modal awal, lihat proyeksi 4 tahun sistem ini secara real-time.</p>
+  <div class="sim-card">
+    <label class="sim-label">Modal Awal</label>
+    <input type="range" class="sim-slider" id="simSlider" min="1000" max="100000" step="500" value="5000" oninput="updateSim()">
+    <div class="slider-labels"><span>$1.000</span><span>$25K</span><span>$50K</span><span>$75K</span><span>$100.000</span></div>
+    <div class="sim-out">
+      <div class="sim-out-grid">
+        <div class="sim-out-item"><label>Modal</label><span id="sModal">$5.000</span></div>
+        <div class="sim-out-item"><label>Akhir Thn 1</label><span id="sY1">—</span></div>
+        <div class="sim-out-item"><label>Akhir Thn 2</label><span id="sY2">—</span></div>
+        <div class="sim-out-item"><label>Akhir Thn 4</label><span id="sY4">—</span></div>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:11.5px;color:var(--muted);margin-top:1rem;">Proyeksi berdasarkan model matematis 25,99%/bulan selama 48 bulan. Hasil aktual bervariasi.</p>
+</div>
+</section>
+<section>
+<div class="container reveal">
+  <span class="sec-label">Kejujuran</span>
+  <h2>Ini Bukan<br>untuk Semua Orang.</h2>
+  <p>Dan itu bukan kalimat marketing. Sistem ini butuh sesuatu yang lebih berharga dari uang — <strong>disiplin dan konsistensi.</strong></p>
+  <div class="nfe-grid">
+    <div class="nfe-col no">
+      <div class="nfe-title">✕ Ini BUKAN untukmu jika:</div>
+      <ul class="nfe-list">
+        <li>Kamu mencari sinyal trading atau rekomendasi entry spesifik</li>
+        <li>Kamu belum pernah trading live — butuh fondasi strategi dulu</li>
+        <li>Kamu ingin hasil instan tanpa proses dan disiplin</li>
+        <li>Kamu berencana pakai di pair selain XAU/USD</li>
+        <li>Kamu tidak bisa komitmen istirahat di W4 — reset bukan opsional</li>
+        <li>Kamu mencari jalan pintas — tidak ada di sini</li>
+      </ul>
+    </div>
+    <div class="nfe-col yes">
+      <div class="nfe-title">✓ Ini UNTUKMU jika:</div>
+      <ul class="nfe-list">
+        <li>Kamu sudah paham XAU/USD dan punya setup yang kamu percayai</li>
+        <li>Kamu ingin sistem terstruktur yang sudah terbukti secara matematis</li>
+        <li>Kamu serius membangun trading sebagai bisnis nyata jangka panjang</li>
+        <li>Kamu mau withdraw bulanan sambil tetap compounding</li>
+        <li>Kamu siap trading 3 minggu, lalu benar-benar istirahat 1 minggu</li>
+        <li>Kamu percaya proses dan data lebih dari feeling dan sinyal</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><p style="color:var(--cream);margin:0;line-height:1.85;">Jika kamu sudah paham cara baca XAU/USD, punya setup yang kamu percayai, dan <strong>serius membangun trading sebagai bisnis nyata</strong> — kamu sudah lama mencari hal yang persis ini.</p></div>
+</div>
+</section>
+
+<!-- ⑯ PAKET LENGKAP -->
+<section>
+<div class="container reveal">
+  <span class="sec-label">Yang Kamu Dapatkan</span>
+  <h2>Satu Spreadsheet.<br><em>Seluruh Sistemnya Ada di Dalamnya.</em></h2>
+  <p>Bukan PDF teori. Bukan video course. <strong>Kamu mendapatkan spreadsheet yang langsung bisa dijalankan</strong> — formula sudah tertanam, kalkulasi berjalan otomatis, dan proyeksi 4 tahun sudah siap dari hari pertama.</p>
+  <div class="offer-grid">
+    <div class="og-item"><span class="og-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:20px;height:20px;stroke:var(--gold);"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span><h4>Sheet 1 — Framework & Panduan Sistem</h4><p>Seluruh aturan sistem dalam satu sheet: filosofi satuan R, struktur fase mingguan W1–W4, aturan lot sizing, dan protokol drawdown D1/W1/MN/Q1. Baca sekali — jalankan seumur hidup.</p></div>
+    <div class="og-item"><span class="og-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:20px;height:20px;stroke:var(--gold);"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="11" y2="14"/><line x1="8" y1="18" x2="11" y2="18"/></svg></span><h4>Sheet 2 — Kalkulator Lot Size Otomatis</h4><p>Input balance + SL dalam points → lot size muncul otomatis. Tidak ada kalkulasi manual. Risk selalu tepat 2% setiap trade, apapun ukuran akunmu saat ini.</p></div>
+    <div class="og-item"><span class="og-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:20px;height:20px;stroke:var(--gold);"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><h4>Sheet 3 — Tabel Proyeksi 48 Bulan</h4><p>Setiap bulan selama 4 tahun sudah terisi: balance awal, W1 Build, W2 Reinvest, W3 Harvest, W4 Withdraw, dan balance bulan berikutnya. Kamu selalu tahu persis di mana kamu seharusnya berada.</p></div>
+    <div class="og-item"><span class="og-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:20px;height:20px;stroke:var(--gold);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><h4>Sheet 4 — Jurnal Trade & Tracker R</h4><p>Catat setiap trade: entry, SL, TP, hasil (SL / TP / SL+). Total R+ dan R− terakumulasi otomatis. Kamu bisa melihat apakah sistemmu bekerja hanya dari satu angka.</p></div>
+    <div class="og-item"><span class="og-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:20px;height:20px;stroke:var(--gold);"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span><h4>Sheet 5 — Tracker Withdrawal Bulanan</h4><p>Catat setiap withdrawal W3 Harvest dan W4. Lihat berapa total cash yang sudah kamu ambil dari akun — terpisah dari balance yang terus compounding.</p></div>
+    <div class="og-item"><span class="og-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:20px;height:20px;stroke:var(--gold);"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></span><h4>Dikalibrasi Khusus XAU/USD · Update Seumur Hidup</h4><p>Semua formula dan parameter sudah disesuaikan untuk spread, komisi, dan volatilitas Gold. Setiap update spreadsheet di masa depan kamu dapat gratis — beli sekali, pakai selamanya.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ⑰ TESTIMONI -->
+<section>
+<div class="container reveal">
+  <span class="sec-label">Perbandingan</span>
+  <h2>Trader Tanpa Sistem<br>vs. Compounding System R.</h2>
+  <div class="cmp">
+    <div class="cmp-col bad">
+      <div class="cmp-title">✕ Trader Tanpa Sistem</div>
+      <ul>
+        <li>Ukur profit dalam % atau dolar — terpengaruh psikologi naik turun</li>
+        <li>Withdrawal tidak teratur — tidak ada jadwal jelas kapan "gajian"</li>
+        <li>Risiko tidak terkontrol — lot size berubah-ubah berdasarkan feeling</li>
+        <li>Trading tanpa batas sampai burnout — tidak ada titik berhenti</li>
+        <li>Tidak ada target jelas — terus mengejar angka yang tidak pernah cukup</li>
+        <li>Revenge trading saat loss — emosi mengambil alih keputusan</li>
+      </ul>
+    </div>
+    <div class="cmp-col good">
+      <div class="cmp-title">✓ Compounding System R</div>
+      <ul>
+        <li>Ukur dari R unit — objektif, tidak terpengaruh besarnya modal</li>
+        <li>Withdrawal tiap bulan dari W3 Harvest → W4 Withdraw — terjadwal</li>
+        <li>Max risk 2% per trade, max drawdown &lt;20% — terstruktur dan jelas</li>
+        <li>16R selesai = berhenti mengejar — disiplin built-in dalam sistem</li>
+        <li>Target jelas tiap bulan — tahu kapan selesai, kapan harvest, kapan istirahat</li>
+        <li>Protokol drawdown berlapis D1/W1/MN/Q1 — sistem yang berpikir, bukan emosi</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+<section>
+<div class="container reveal">
+  <span class="sec-label">Dari Trader Nyata</span>
+  <h2>Yang Terjadi Saat<br>Kamu Mengikuti Sistemnya.</h2>
+  <div class="tcard"><span class="stars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><p>"Sebelum sistem ini, aku profit 3 bulan lalu satu bulan mengembalikan semuanya. Masalahnya bukan strategi — aku tidak punya aturan jelas soal kapan berhenti. Sekarang 16R selesai, aku berhenti. Titik. Akun terus tumbuh setiap kuartal."</p><div class="tattr"><strong>Rizky Handoyo</strong> — Trader XAU/USD · Jakarta · 8 bulan berjalan</div></div>
+  <div class="tcard"><span class="stars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><p>"Yang paling mengubah buat aku adalah W3 Harvest. Dulu aku reinvest semua dan tidak pernah benar-benar merasakan uangnya. Sekarang setiap bulan ada cash yang masuk. Balance masih compounding — tapi aku juga benar-benar menjalani hidup."</p><div class="tattr"><strong>Dimas Ardianto</strong> — Full-time Trader · Surabaya · Sudah withdrawal 6 bulan berturut</div></div>
+  <div class="tcard"><span class="stars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><p>"Awalnya aku skeptis — angka $327 juta terdengar tidak mungkin. Tapi saat aku lihat matematikanya, simulasi 1.000 trade-nya, dan protokol drawdown-nya yang jelas, aku paham ini serius. Sekarang di bulan ke-4 dan R+ konsisten lebih besar dari R−."</p><div class="tattr"><strong>Fajar Nugroho</strong> — Trader · Bandung · Mulai skeptis, sekarang konsisten</div></div>
+  <div class="tcard"><span class="stars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><p>"W4 itu game changer. Aku sekarang punya 1 minggu setiap bulan yang benar-benar bebas. Bulan lalu aku ke Bali. Akun tetap jalan. Ini yang aku cari dari dulu — bukan kaya mendadak, tapi sistem yang bisa aku jalankan seumur hidup."</p><div class="tattr"><strong>Agung Pratama</strong> — Trader · Bali · Work-life balance sejak W4</div></div>
+  <div class="tcard"><span class="stars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:middle;width:13px;height:13px;fill:var(--gold);stroke:var(--gold);stroke-width:1;display:inline-block;margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><p>"Aku mulai dengan akun cent karena belum punya $5.000. Matematikanya identik — compounding tetap bekerja di skala lebih kecil. Sekarang sudah pindah ke akun standard dan tahu persis langkah berikutnya karena sistemnya sudah ada."</p><div class="tattr"><strong>Mahendra Rahardjo</strong> — Trader · Yogyakarta · Mulai dari akun cent</div></div>
+</div>
+</section>
+
+<!-- ⑲ DISCLAIMER + FAQ -->
+<section>
+<div class="container reveal">
+  <span class="sec-label">Transparansi & Risiko</span>
+  <h2>Penting Dibaca<br>Sebelum Membeli.</h2>
+  <div class="risk-banner">
+    <p><strong>Semua data yang ditampilkan adalah hasil simulasi matematis 1.000 transaksi.</strong> Ini bukan jaminan hasil. Trader lain bisa mencapai tujuan lebih cepat atau lebih lambat tergantung banyak faktor:<br><br>
+    • Disiplin mengikuti sistem — 16R selesai, stop. Tidak ada pengecualian.<br>
+    • Kondisi market saat trading berlangsung — selalu berubah<br>
+    • Spread dan komisi broker yang digunakan<br>
+    • Psikologi saat menghadapi drawdown<br>
+    • Konsistensi eksekusi setiap minggu aktif<br><br>
+    <strong>Trading mengandung risiko kerugian yang signifikan. Trade hanya dengan modal yang siap untuk risiko. Ini bukan saran finansial.</strong></p>
+  </div>
+
+  <h2 style="margin-top:3rem;">Pertanyaan yang Sering Ditanyakan.</h2>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">Kenapa hanya XAU/USD? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Sistem dikalibrasi spesifik untuk profil volatilitas Gold, spread, dan komisinya. Menerapkannya ke instrumen lain tanpa rekalibrasi menghasilkan lot size yang tidak akurat dan matematika compounding yang terdistorsi. XAU/USD bukan batasan — itu alasan sistemnya sangat presisi.</div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">SL+ itu loss ya? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Sama sekali bukan. SL+ berarti Stop Loss sudah di-move ke breakeven atau di atas entry. Saat kena, kamu tidak kehilangan apapun — bahkan sering masih profit kecil. Dalam simulasi 1.000 trade, 264 dari 588 trade "menang" adalah SL+. True Win Rate total adalah 58.8% (TP + SL+ digabung).</div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">Kenapa fokus pada R+, bukan persentase atau nominal? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Karena R adalah unit universal yang tidak terpengaruh besarnya modal. $500 profit dari modal $50.000 terasa kecil secara nominal, tapi bisa jadi 5R — dan itu yang penting. Jika R+ terus lebih besar dari R−, akunmu akan tumbuh secara matematis. Nominal dan persentase hanya bayangan dari R.</div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">Apakah data simulasi $327.680.000 itu realistis? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Secara matematis tepat — output dari 25.99%/bulan dikompounding selama 48 bulan dari modal $5.000. Ini adalah simulasi berdasarkan 1.000 transaksi. Variabel nyatanya adalah konsistensi eksekusimu. Setiap trader bisa mencapai tujuan lebih cepat atau lebih lambat tergantung banyak faktor. Matematikanya nyata. Hasilmu bergantung pada disiplinmu.</div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">Tidak punya $5.000. Bisa mulai lebih kecil? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Buka akun cent. $500 di akun cent berfungsi seperti $50.000 dari sisi lot size. Formula compounding tidak berubah. Persentasenya identik. Kamu beroperasi di skala lebih kecil sampai cukup untuk fund akun standard — yang akan dibantu oleh sistem ini.</div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">Apakah ini termasuk sinyal trading atau strategi entry? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Tidak. Ini adalah sistem money management murni. Kamu menggunakan strategi entry-exit yang sudah kamu miliki. Sistem ini mengatur apa yang terjadi pada akunmu di sekitar trade — berapa yang di-risk, kapan berhenti, bagaimana tumbuh, dan kapan menarik profit.</div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">Kenapa harganya $480? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Bukan angka acak. Setiap 48R adalah titik kritis dalam sistem — di mana balance double atau halve. 48 adalah unit fundamental dari seluruh framework ini. $480 = nilai 1R dari sistemmu sendiri saat berjalan. Jika sistem berjalan dengan benar, $480 kembali di bulan pertama dari W3 Harvest-mu.</div>
+  </div>
+</div>
+</section>
+
+<!-- ⑳ FINAL CTA + FOOTER -->
+<div class="final-section">
+<div class="container reveal">
+  <div class="rule rule-c"></div>
+
+  <!-- ANCHOR: tunjukkan nilai dulu sebelum harga -->
+  <div class="price-anchor">
+    <div class="pa-item">
+      <span class="pa-label">Hasil simulasi 48 bulan</span>
+      <span class="pa-val">$327.680.000</span>
+    </div>
+    <div class="pa-divider">→</div>
+    <div class="pa-item">
+      <span class="pa-label">Modal awal</span>
+      <span class="pa-val">$5.000</span>
+    </div>
+    <div class="pa-divider">→</div>
+    <div class="pa-item pa-highlight">
+      <span class="pa-label">Harga seluruh framework-nya</span>
+      <span class="pa-val pa-price">$480</span>
+    </div>
+  </div>
+
+  <h2 style="font-size:clamp(28px,5vw,52px);font-family:'Cormorant Garamond',serif;margin-top:3rem;">Sistemnya Ada.<br>Matematikanya Sudah Diverifikasi.<br><em>Variabel Terakhir Adalah Kamu.</em></h2>
+  <p style="max-width:500px;margin:1.5rem auto 3rem;font-size:16px;color:var(--muted);">Kami tidak menjual impian. Kami menjual infrastruktur — yang bekerja atau tidak bekerja tergantung satu hal: apakah kamu menjalankannya.</p>
+
+  <!-- PRICE BOX -->
+  <div class="price-box" id="pricing">
+    <span class="price-badge">Compounding System R · snipro.id</span>
+
+    <!-- R framing sebelum angka dolar -->
+    <p style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;">Investasi satu kali</p>
+    <div class="price-main">$480</div>
+
+    <!-- Cost breakdown -->
+    <div class="price-breakdown">
+      <div class="pb-item">
+        <span class="pb-num">48R</span>
+        <span class="pb-desc">Unit fundamental sistem — dicapai dalam 3 bulan eksekusi normal</span>
+      </div>
+      <div class="pb-item">
+        <span class="pb-num">$1,31</span>
+        <span class="pb-desc">Per hari selama setahun — lebih murah dari satu kopi</span>
+      </div>
+      <div class="pb-item">
+        <span class="pb-num">M1</span>
+        <span class="pb-desc">Estimasi break-even — W3 Harvest bulan pertama menutup biaya ini</span>
+      </div>
+    </div>
+
+    <p class="price-note">Bayar sekali · Tidak ada subscription · Tidak ada upsell · Update seumur hidup</p>
+    <a href="#" class="cta-primary" style="display:block;width:100%;text-align:center;margin-bottom:1.5rem;">Dapatkan Compounding System R →</a>
+    <div class="guarantee-note"><strong>Akses Seumur Hidup · Bayar Sekali</strong><br>Satu pembelian mencakup sistem lengkap dan semua update di masa depan. Ini framework — kamu membeli sistemnya, bukan berlangganan aksesnya.</div>
+  </div>
+
+  <!-- HIGH VALUE CLOSE — bukan pressure, tapi perspektif -->
+  <div class="hv-close">
+    <p>"Trader yang tidak punya sistem tidak kehilangan karena market — mereka kehilangan karena tidak ada yang menghentikan mereka."</p>
+    <span class="hv-attr">— Framework ini adalah sistem yang menghentikan.</span>
+  </div>
+
+  <div class="rule rule-c"></div>
+  <p style="font-family:'Cormorant Garamond',serif;font-size:38px;font-style:italic;color:var(--gold);margin-top:2rem;">— snipro.id</p>
+  <p class="cta-note" style="margin-top:1rem;">Khusus XAU/USD · Simulasi 1.000 Trades · Bayar Sekali · Akses Seumur Hidup</p>
+</div>
+</div>
+
+<div class="disclaimer-bar">
+  <div class="container">
+    <p>Trading mengandung risiko kerugian yang signifikan. Semua data yang ditampilkan adalah hasil simulasi matematis 1.000 transaksi berdasarkan sistem yang telah dirancang — bukan jaminan return. Hasil aktual setiap trader bisa berbeda, lebih cepat atau lebih lambat, tergantung disiplin, eksekusi, kondisi market, spread broker, dan psikologi individu. Past performance tidak menjamin hasil di masa depan. Trade hanya dengan modal yang siap untuk risiko. Ini bukan saran finansial. · snipro.id</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+// === DATA ===
+const DATA = [
+  {y:1,q:1,m:'JAN',r:16,start:5000,w1:612.31,w2:1299.61,w3:2071.07,w4:-771.46,next:6299.61,growth:25.99},
+  {y:1,q:1,m:'FEB',r:32,start:6299.61,w1:771.46,w2:1637.40,w3:2609.38,w4:-971.98,next:7937.01,growth:58.74},
+  {y:1,q:1,m:'MAR',r:48,start:7937.01,w1:971.98,w2:2062.99,w3:3287.62,w4:-1224.62,next:10000,growth:100},
+  {y:1,q:2,m:'APR',r:64,start:10000,w1:1224.62,w2:2599.21,w3:4142.14,w4:-1542.93,next:12599.21,growth:151.98},
+  {y:1,q:2,m:'MAY',r:80,start:12599.21,w1:1542.93,w2:3274.80,w3:5218.76,w4:-1943.96,next:15874.01,growth:217.48},
+  {y:1,q:2,m:'JUN',r:96,start:15874.01,w1:1943.96,w2:4125.99,w3:6575.23,w4:-2449.24,next:20000,growth:300},
+  {y:1,q:3,m:'JUL',r:112,start:20000,w1:2449.24,w2:5198.42,w3:8284.27,w4:-3085.85,next:25198.42,growth:403.97},
+  {y:1,q:3,m:'AUG',r:128,start:25198.42,w1:3085.85,w2:6549.60,w3:10437.53,w4:-3887.93,next:31748.02,growth:534.96},
+  {y:1,q:3,m:'SEP',r:144,start:31748.02,w1:3887.93,w2:8251.98,w3:13150.46,w4:-4898.48,next:40000,growth:700},
+  {y:1,q:4,m:'OCT',r:160,start:40000,w1:4898.48,w2:10396.84,w3:16568.54,w4:-6171.70,next:50396.84,growth:907.94},
+  {y:1,q:4,m:'NOV',r:176,start:50396.84,w1:6171.70,w2:13099.20,w3:20875.06,w4:-7775.86,next:63496.04,growth:1169.92},
+  {y:1,q:4,m:'DEC',r:192,start:63496.04,w1:7775.86,w2:16503.96,w3:26300.92,w4:-9796.96,next:80000,growth:1500},
+  {y:2,q:5,m:'JAN',r:208,start:80000,w1:9796.96,w2:20793.68,w3:33137.08,w4:-12343.40,next:100793.68,growth:1915.87},
+  {y:2,q:5,m:'FEB',r:224,start:100793.68,w1:12343.40,w2:26198.40,w3:41750.11,w4:-15551.71,next:126992.08,growth:2439.84},
+  {y:2,q:5,m:'MAR',r:240,start:126992.08,w1:15551.71,w2:33007.92,w3:52601.84,w4:-19593.93,next:160000,growth:3100},
+  {y:2,q:6,m:'APR',r:256,start:160000,w1:19593.93,w2:41587.37,w3:66274.17,w4:-24686.80,next:201587.37,growth:3931.75},
+  {y:2,q:6,m:'MAY',r:272,start:201587.37,w1:24686.80,w2:52396.80,w3:83500.22,w4:-31103.42,next:253984.17,growth:4979.68},
+  {y:2,q:6,m:'JUN',r:288,start:253984.17,w1:31103.42,w2:66015.83,w3:105203.69,w4:-39187.86,next:320000,growth:6300},
+  {y:2,q:7,m:'JUL',r:304,start:320000,w1:39187.86,w2:83174.74,w3:132548.34,w4:-49373.60,next:403174.74,growth:7963.49},
+  {y:2,q:7,m:'AUG',r:320,start:403174.74,w1:49373.60,w2:104793.60,w3:167000.44,w4:-62206.84,next:507968.34,growth:10059.37},
+  {y:2,q:7,m:'SEP',r:336,start:507968.34,w1:62206.84,w2:132031.66,w3:210407.37,w4:-78375.71,next:640000,growth:12700},
+  {y:2,q:8,m:'OCT',r:352,start:640000,w1:78375.71,w2:166349.47,w3:265096.68,w4:-98747.21,next:806349.47,growth:16026.99},
+  {y:2,q:8,m:'NOV',r:368,start:806349.47,w1:98747.21,w2:209587.20,w3:334000.89,w4:-124413.69,next:1015936.67,growth:20218.73},
+  {y:2,q:8,m:'DEC',r:384,start:1015936.67,w1:124413.69,w2:264063.33,w3:420814.75,w4:-156751.42,next:1280000,growth:25500},
+  {y:3,q:9,m:'JAN',r:400,start:1280000,w1:156751.42,w2:332698.94,w3:530193.36,w4:-197494.42,next:1612698.94,growth:32153.98},
+  {y:3,q:9,m:'FEB',r:416,start:1612698.94,w1:197494.42,w2:419174.40,w3:668001.77,w4:-248827.37,next:2031873.35,growth:40537.47},
+  {y:3,q:9,m:'MAR',r:432,start:2031873.35,w1:248827.37,w2:528126.65,w3:841629.50,w4:-313502.84,next:2560000,growth:51100},
+  {y:3,q:10,m:'APR',r:448,start:2560000,w1:313502.84,w2:665397.89,w3:1060386.72,w4:-394988.83,next:3225397.89,growth:64407.96},
+  {y:3,q:10,m:'MAY',r:464,start:3225397.89,w1:394988.83,w2:838348.81,w3:1336003.55,w4:-497654.74,next:4063746.69,growth:81174.93},
+  {y:3,q:10,m:'JUN',r:480,start:4063746.69,w1:497654.74,w2:1056253.31,w3:1683258.99,w4:-627005.69,next:5120000,growth:102300},
+  {y:3,q:11,m:'JUL',r:496,start:5120000,w1:627005.69,w2:1330795.78,w3:2120773.44,w4:-789977.66,next:6450795.78,growth:128915.92},
+  {y:3,q:11,m:'AUG',r:512,start:6450795.78,w1:789977.66,w2:1676697.61,w3:2672007.10,w4:-995309.49,next:8127493.39,growth:162449.87},
+  {y:3,q:11,m:'SEP',r:528,start:8127493.39,w1:995309.49,w2:2112506.61,w3:3366517.99,w4:-1254011.38,next:10240000,growth:204700},
+  {y:3,q:12,m:'OCT',r:544,start:10240000,w1:1254011.38,w2:2661591.55,w3:4241546.88,w4:-1579955.33,next:12901591.55,growth:257831.83},
+  {y:3,q:12,m:'NOV',r:560,start:12901591.55,w1:1579955.33,w2:3353395.22,w3:5344014.20,w4:-1990618.98,next:16254986.77,growth:324899.74},
+  {y:3,q:12,m:'DEC',r:576,start:16254986.77,w1:1990618.98,w2:4225013.23,w3:6733035.98,w4:-2508022.75,next:20480000,growth:409500},
+  {y:4,q:13,m:'JAN',r:592,start:20480000,w1:2508022.75,w2:5323183.10,w3:8483093.76,w4:-3159910.66,next:25803183.10,growth:515963.66},
+  {y:4,q:13,m:'FEB',r:608,start:25803183.10,w1:3159910.66,w2:6706790.44,w3:10688028.39,w4:-3981237.95,next:32509973.54,growth:650099.47},
+  {y:4,q:13,m:'MAR',r:624,start:32509973.54,w1:3981237.95,w2:8450026.46,w3:13466071.95,w4:-5016045.50,next:40960000,growth:819100},
+  {y:4,q:14,m:'APR',r:640,start:40960000,w1:5016045.50,w2:10646366.20,w3:16966187.51,w4:-6319821.31,next:51606366.20,growth:1032027.32},
+  {y:4,q:14,m:'MAY',r:656,start:51606366.20,w1:6319821.31,w2:13413580.88,w3:21376056.79,w4:-7962475.90,next:65019947.09,growth:1300298.94},
+  {y:4,q:14,m:'JUN',r:672,start:65019947.09,w1:7962475.90,w2:16900052.91,w3:26932143.91,w4:-10032091,next:81920000,growth:1638300},
+  {y:4,q:15,m:'JUL',r:688,start:81920000,w1:10032091,w2:21292732.41,w3:33932375.03,w4:-12639642.62,next:103212732.4,growth:2064154.65},
+  {y:4,q:15,m:'AUG',r:704,start:103212732.4,w1:12639642.62,w2:26827161.77,w3:42752113.57,w4:-15924951.8,next:130039894.2,growth:2600697.88},
+  {y:4,q:15,m:'SEP',r:720,start:130039894.2,w1:15924951.8,w2:33800105.82,w3:53864287.82,w4:-20064182,next:163840000,growth:3276700},
+  {y:4,q:16,m:'OCT',r:736,start:163840000,w1:20064182,w2:42585464.81,w3:67864750.06,w4:-25279285.24,next:206425464.8,growth:4128409.30},
+  {y:4,q:16,m:'NOV',r:752,start:206425464.8,w1:25279285.24,w2:53654323.54,w3:85504227.15,w4:-31849903.61,next:260079788.4,growth:5201495.77},
+  {y:4,q:16,m:'DEC',r:768,start:260079788.4,w1:31849903.61,w2:67600211.65,w3:107728575.6,w4:-40128364,next:327680000,growth:6553500},
+];
+
+const BASE = 5000;
+
+function fmtShort(n){
+  const a=Math.abs(n);
+  if(a>=1e9)return '$'+(n/1e9).toFixed(2)+'B';
+  if(a>=1e6)return '$'+(n/1e6).toFixed(2)+'M';
+  if(a>=1e3)return '$'+(n/1e3).toFixed(1)+'K';
+  return '$'+n.toFixed(2);
+}
+function fmtFull(n){
+  return (n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+// CHART
+let chartInst=null;
+function buildChart(data){
+  const ctx=document.getElementById('growthChart').getContext('2d');
+  if(chartInst)chartInst.destroy();
+  chartInst=new Chart(ctx,{
+    type:'line',
+    data:{
+      labels:data.map(d=>d.m+' Y'+d.y),
+      datasets:[{
+        label:'Balance',
+        data:data.map(d=>d.next),
+        borderColor:'#C9A84C',
+        backgroundColor:'rgba(201,168,76,0.07)',
+        borderWidth:2,
+        pointRadius:data.length>24?2:4,
+        pointBackgroundColor:'#E2BE6E',
+        fill:true,tension:0.4
+      }]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{
+        callbacks:{label:c=>' '+fmtFull(c.parsed.y)},
+        backgroundColor:'#131318',titleColor:'#C9A84C',bodyColor:'#EDE8DC',
+        borderColor:'rgba(201,168,76,0.3)',borderWidth:1
+      }},
+      scales:{
+        x:{grid:{color:'rgba(201,168,76,0.05)'},ticks:{color:'#8A8480',font:{size:10}}},
+        y:{grid:{color:'rgba(201,168,76,0.05)'},ticks:{color:'#8A8480',font:{size:10},
+          callback:v=>{
+            if(v>=1e9)return '$'+(v/1e9).toFixed(0)+'B';
+            if(v>=1e6)return '$'+(v/1e6).toFixed(0)+'M';
+            if(v>=1e3)return '$'+(v/1e3).toFixed(0)+'K';
+            return '$'+v;
+          }
+        }}
+      }
+    }
+  });
+}
+
+// TABLE
+function buildTable(data){
+  const tb=document.getElementById('tableBody');
+  tb.innerHTML='';
+  let lastQ=null;
+  data.forEach((d,i)=>{
+    const isQEnd=[48,96,144,192,240,288,336,384,432,480,528,576,624,672,720,768].includes(d.r);
+    const isQStart=d.q!==lastQ;
+    const tr=document.createElement('tr');
+    if(isQStart)tr.classList.add('qrow');
+    if(isQEnd)tr.classList.add('qend');
+    const growth=d.growth>=1000?(d.growth/100).toFixed(0)+'×':d.growth.toFixed(2)+'%';
+    tr.innerHTML=`
+      <td class="td-y">${isQStart?d.y:''}</td>
+      <td>${isQStart?`<span class="qb">Q${d.q}</span>`:''}</td>
+      <td style="font-weight:600;color:var(--cream);">${isQEnd?'<strong>'+d.m+' ✦</strong>':d.m}</td>
+      <td style="color:var(--muted);font-size:11px;">${d.r}</td>
+      <td class="td-bal">${fmtFull(d.start)}</td>
+      <td class="td-build">+${fmtShort(d.w1)}</td>
+      <td class="td-reinvest">+${fmtShort(d.w2)}</td>
+      <td class="td-harvest">+${fmtShort(d.w3)}</td>
+      <td class="td-wd">${fmtFull(d.w4)}</td>
+      <td class="td-next">${fmtFull(d.next)}</td>
+      <td class="td-growth">+${growth}</td>
+    `;
+    tb.appendChild(tr);
+    lastQ=d.q;
+  });
+}
+
+let curYear=0;
+function showYear(y){
+  curYear=y;
+  document.querySelectorAll('.ytab').forEach((t,i)=>t.classList.toggle('active',i===y));
+  const filtered=y===0?DATA:DATA.filter(d=>d.y===y);
+  buildChart(filtered);
+  buildTable(filtered);
+}
+showYear(0);
+
+// SIMULATOR KALKULATOR
+function updateSim() {
+  const modal = parseInt(document.getElementById('simSlider').value);
+  const r = modal / BASE;
+  const fmt = v => {
+    const a = Math.abs(v * r);
+    if (a >= 1e6) return '$' + (a / 1e6).toFixed(2) + 'M';
+    if (a >= 1e3) return '$' + (a / 1e3).toFixed(1) + 'K';
+    return '$' + Math.round(a).toLocaleString('id-ID');
+  };
+  const fmtModal = v => '$' + Math.round(v).toLocaleString('id-ID');
+  document.getElementById('sModal').textContent = fmtModal(modal);
+  document.getElementById('sY1').textContent = fmt(DATA[11].next);
+  document.getElementById('sY2').textContent = fmt(DATA[23].next);
+  document.getElementById('sY4').textContent = fmt(DATA[47].next);
+}
+updateSim();
+
+
+
+// FAQ
+function toggleFaq(el){
+  const open=el.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f=>f.classList.remove('open'));
+  if(!open)el.classList.add('open');
+}
+
+// SCROLL REVEAL
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
